@@ -15,11 +15,13 @@ All interface texts are in `i18n.py` (one row per string: ru, en, kk). Course da
 The demo database has exactly three accounts. Their passwords are **not** shown on the login page — share them only with the team
 and the evaluators. Change the admin password before putting the system on a public server.
 
-| Role | Email | Password |
-|---|---|---|
-| Student | student.demo@sdu.edu.kz | student123 |
-| Instructor | teacher@sdu.edu.kz | teacher123 |
-| Admin | admin@sdu.edu.kz | admin123 |
+| Role | Email |
+|---|---|
+| Student | student.demo@sdu.edu.kz |
+| Instructor | teacher@sdu.edu.kz |
+| Admin | admin@sdu.edu.kz |
+
+Passwords are given to evaluators by the team.
 
 New students register themselves on the login page ("Sign up"). Forgot password → the admin opens **Users** and presses
 **Reset password**; the user signs in with the temporary password shown to the admin.
