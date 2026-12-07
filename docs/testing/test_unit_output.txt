@@ -1,5 +1,5 @@
-Demo students added: 2. Log in as student.demo@sdu.edu.kz / student123
-Sprint 5 demo rows added: 3. Admin: admin@sdu.edu.kz / admin123
+Demo students added: 2. Log in as student.demo@sdu.edu.kz / ********
+Sprint 5 demo rows added: 3. Admin: admin@sdu.edu.kz / ********
 Sprint 6 demo conversations added: 0
 test_bad_contact_handle_is_refused (test_unit.US01_StudentProfile.test_bad_contact_handle_is_refused) ... ok
 test_email_is_normalised (test_unit.US01_StudentProfile.test_email_is_normalised) ... ok
