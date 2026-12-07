@@ -1,0 +1,24 @@
+# US21: one-click deploy on Render (Dashboard -> New -> Blueprint -> pick this repository).
+# The persistent disk keeps app.db and uploads/ between restarts and redeploys.
+# Note: Render disks need a paid instance (Starter). On the free plan use PythonAnywhere (see DEPLOY.md).
+services:
+  - type: web
+    name: ai-learning-support
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT --access-logfile -
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
