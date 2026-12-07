@@ -1,0 +1,69 @@
+digraph ER { graph[rankdir=TB, dpi=220, nodesep=0.45, ranksep=0.75, fontname="Liberation Sans", fontsize=13, newrank=true]; node[shape=plaintext, fontname="Liberation Sans", fontsize=11]; edge[color="#4D5656", arrowhead=none, fontname="Liberation Sans", fontsize=10, fontcolor="#B03A2E", labeldistance=1.6, labelangle=25];
+{rank=same; users; course;}
+users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#EAF6F5"><tr><td><b>users</b></td></tr></table>>];
+subgraph "cluster_Users & profile" { label="Student profile"; style="rounded,dashed"; color="#99A3A4";
+student_profile [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#EAF6F5"><tr><td><b>student_profile</b></td></tr></table>>];
+profile_course [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#EAF6F5"><tr><td><b>profile_course</b></td></tr></table>>];
+profile_topic [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#EAF6F5"><tr><td><b>profile_topic</b></td></tr></table>>];
+}
+course [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#EBF5FB"><tr><td><b>course</b></td></tr></table>>];
+topic [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#EBF5FB"><tr><td><b>topic</b></td></tr></table>>];
+subgraph "cluster_Materials" { label="Materials"; style="rounded,dashed"; color="#99A3A4";
+material [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#E8F0FE"><tr><td><b>material</b></td></tr></table>>];
+material_progress [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#E8F0FE"><tr><td><b>material_progress</b></td></tr></table>>];
+material_rating [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#E8F0FE"><tr><td><b>material_rating</b></td></tr></table>>];
+material_flag [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#E8F0FE"><tr><td><b>material_flag</b></td></tr></table>>];
+}
+subgraph "cluster_Quizzes" { label="Quizzes"; style="rounded,dashed"; color="#99A3A4";
+quiz [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#FDF6E3"><tr><td><b>quiz</b></td></tr></table>>];
+quiz_question [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#FDF6E3"><tr><td><b>quiz_question</b></td></tr></table>>];
+quiz_result [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#FDF6E3"><tr><td><b>quiz_result</b></td></tr></table>>];
+quiz_answer [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#FDF6E3"><tr><td><b>quiz_answer</b></td></tr></table>>];
+}
+subgraph "cluster_Notifications" { label="Notifications"; style="rounded,dashed"; color="#99A3A4";
+notification [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#F5EEF8"><tr><td><b>notification</b></td></tr></table>>];
+notification_preference [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#F5EEF8"><tr><td><b>notification_preference</b></td></tr></table>>];
+}
+subgraph "cluster_Study plan" { label="Study plan"; style="rounded,dashed"; color="#99A3A4";
+study_plan [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#FDEDEC"><tr><td><b>study_plan</b></td></tr></table>>];
+study_plan_task [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#FDEDEC"><tr><td><b>study_plan_task</b></td></tr></table>>];
+}
+subgraph "cluster_AI assistant" { label="AI assistant"; style="rounded,dashed"; color="#99A3A4";
+chat_conversation [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#F4F6F7"><tr><td><b>chat_conversation</b></td></tr></table>>];
+chat_message [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8" bgcolor="#F4F6F7"><tr><td><b>chat_message</b></td></tr></table>>];
+}
+users -> student_profile [taillabel="1", headlabel="0..1"];
+student_profile -> profile_course [taillabel="1", headlabel="0..*"];
+course -> profile_course [taillabel="1", headlabel="0..*"];
+student_profile -> profile_topic [taillabel="1", headlabel="0..*"];
+topic -> profile_topic [taillabel="1", headlabel="0..*"];
+course -> topic [taillabel="1", headlabel="1..*"];
+topic -> material [taillabel="1", headlabel="0..*"];
+users -> material [color="#B2BABB", penwidth=0.8, constraint=true];
+users -> material_progress [color="#B2BABB", penwidth=0.8, constraint=true];
+material -> material_progress [taillabel="1", headlabel="0..*"];
+users -> material_rating [color="#B2BABB", penwidth=0.8, constraint=true];
+material -> material_rating [taillabel="1", headlabel="0..*"];
+users -> material_flag [color="#B2BABB", penwidth=0.8, constraint=true];
+material -> material_flag [taillabel="1", headlabel="0..*"];
+topic -> quiz [taillabel="1", headlabel="0..*"];
+users -> quiz [color="#B2BABB", penwidth=0.8, constraint=true];
+quiz -> quiz_question [taillabel="1", headlabel="1..*"];
+users -> quiz_result [color="#B2BABB", penwidth=0.8, constraint=true];
+quiz -> quiz_result [taillabel="1", headlabel="0..*"];
+topic -> quiz_result [taillabel="1", headlabel="0..*"];
+quiz_result -> quiz_answer [taillabel="1", headlabel="1..*"];
+quiz_question -> quiz_answer [taillabel="1", headlabel="0..*"];
+users -> notification [color="#B2BABB", penwidth=0.8, constraint=true];
+material -> notification [taillabel="0..1", headlabel="0..*", style=dashed];
+quiz -> notification [taillabel="0..1", headlabel="0..*", style=dashed];
+users -> notification_preference [color="#B2BABB", penwidth=0.8, constraint=true];
+users -> study_plan [color="#B2BABB", penwidth=0.8, constraint=true];
+study_plan -> study_plan_task [taillabel="1", headlabel="0..*"];
+topic -> study_plan_task [taillabel="1", headlabel="0..*"];
+material -> study_plan_task [taillabel="0..1", headlabel="0..*", style=dashed];
+quiz -> study_plan_task [taillabel="0..1", headlabel="0..*", style=dashed];
+users -> chat_conversation [color="#B2BABB", penwidth=0.8, constraint=true];
+chat_conversation -> chat_message [taillabel="1", headlabel="0..*"];
+users -> chat_message [color="#B2BABB", penwidth=0.8, constraint=true];
+}
