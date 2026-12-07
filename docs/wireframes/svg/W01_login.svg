@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="512" viewBox="0 0 1004 512">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1004.0" height="512.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(51, 51, 51)" stroke-width="2"/>
+<rect x="14.0" y="46.0" width="517.0" height="442.0" rx="0.0" fill="rgb(221, 221, 221)" stroke="rgb(119, 119, 119)" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="539.0" y="51.0" width="451.0" height="432.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="547.0" y="77.0" width="435.0" height="26.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(136, 136, 136)" stroke-width="1"/>
+<rect x="547.0" y="106.0" width="435.0" height="26.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(136, 136, 136)" stroke-width="1"/>
+<rect x="547.0" y="152.0" width="52.0" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<text x="14.0" y="27.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="rgb(0, 0, 0)">W1. Login / Register / Password recovery</text>
+<text x="55.0" y="100.3" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="rgb(0, 0, 0)">Mentora</text>
+<text x="55.0" y="134.3" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="rgb(0, 0, 0)">Slogan</text>
+<text x="55.0" y="151.3" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="rgb(0, 0, 0)">“Your path. Your pace.”</text>
+<text x="55.0" y="185.3" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="rgb(0, 0, 0)">[ background image ]</text>
+<text x="547.0" y="69.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Log in</text>
+<text x="553.0" y="93.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(119, 119, 119)">Email</text>
+<text x="553.0" y="122.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(119, 119, 119)">Password  [👁]</text>
+<text x="547.0" y="143.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(85, 85, 85)">Forgot password? →</text>
+<text x="558.0" y="165.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Log in</text>
+<text x="547.0" y="186.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(85, 85, 85)">No account? Sign up →</text>
+<text x="547.0" y="200.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(85, 85, 85)">RU | EN | KZ</text>
+<text x="894.9" y="503.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(119, 119, 119)">Mentora wireframe W1</text>
+</svg>

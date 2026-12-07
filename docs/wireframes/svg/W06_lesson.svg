@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="467" viewBox="0 0 1004 467">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1004.0" height="467.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(51, 51, 51)" stroke-width="2"/>
+<rect x="2.0" y="2.0" width="172.0" height="463.0" rx="0.0" fill="rgb(230, 230, 230)" stroke="none" stroke-width="1"/>
+<rect x="186.0" y="46.0" width="804.0" height="167.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="194.0" y="74.0" width="788.0" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="86.0" width="788.0" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="98.0" width="788.0" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="110.0" width="788.0" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="122.0" width="788.0" height="54.0" rx="0.0" fill="rgb(204, 204, 204)" stroke="rgb(119, 119, 119)" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="194.0" y="181.0" width="788.0" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="193.0" width="788.0" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="186.0" y="218.0" width="804.0" height="75.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="194.0" y="245.0" width="788.0" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="260.0" width="60.5" height="22.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="186.0" y="301.0" width="127.7" height="22.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="856.8" y="301.0" width="60.5" height="22.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="928.3" y="301.0" width="58.7" height="22.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="186.0" y="331.0" width="398.0" height="107.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="194.0" y="375.0" width="382.0" height="26.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(136, 136, 136)" stroke-width="1"/>
+<rect x="194.0" y="407.0" width="78.3" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="592.0" y="331.0" width="398.0" height="107.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="600.0" y="374.0" width="382.0" height="26.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(136, 136, 136)" stroke-width="1"/>
+<rect x="600.0" y="406.0" width="55.0" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<text x="17.0" y="29.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="rgb(0, 0, 0)">▣ Mentora</text>
+<text x="17.0" y="54.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Dashboard</text>
+<text x="17.0" y="79.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Courses</text>
+<text x="17.0" y="104.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Study Plan</text>
+<text x="17.0" y="129.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Recommendations</text>
+<text x="17.0" y="154.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Quizzes</text>
+<text x="17.0" y="179.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Assistant</text>
+<text x="17.0" y="204.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Notifications</text>
+<text x="17.0" y="229.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Profile</text>
+<text x="17.0" y="284.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">( user )</text>
+<text x="17.0" y="298.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">RU EN KZ</text>
+<text x="186.0" y="27.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="rgb(0, 0, 0)">W6. Lesson / material page (rate and flag)</text>
+<text x="194.0" y="65.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Lesson title · Topic · step 1 of 6 · ★ 4.5</text>
+<text x="550.6" y="139.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">code example</text>
+<text x="194.0" y="236.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Free official course on this topic</text>
+<text x="205.0" y="274.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Open ↗</text>
+<text x="197.0" y="315.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">✓ Mark as completed</text>
+<text x="867.8" y="314.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">← Back</text>
+<text x="939.3" y="314.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Next →</text>
+<text x="194.0" y="349.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Rate this material</text>
+<text x="194.0" y="368.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">☆☆☆☆☆</text>
+<text x="200.0" y="391.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(119, 119, 119)">Comment (max 300)</text>
+<text x="205.0" y="420.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Send rating</text>
+<text x="600.0" y="349.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Report: outdated / error</text>
+<text x="600.0" y="367.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">(•) Outdated ( ) Incorrect ( ) Other</text>
+<text x="606.0" y="390.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(119, 119, 119)">Comment</text>
+<text x="611.0" y="419.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Report</text>
+<text x="894.9" y="458.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(119, 119, 119)">Mentora wireframe W6</text>
+</svg>

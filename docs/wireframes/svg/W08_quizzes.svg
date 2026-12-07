@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="320" viewBox="0 0 1004 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1004.0" height="320.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(51, 51, 51)" stroke-width="2"/>
+<rect x="2.0" y="2.0" width="172.0" height="316.0" rx="0.0" fill="rgb(230, 230, 230)" stroke="none" stroke-width="1"/>
+<rect x="186.0" y="51.0" width="262.7" height="165.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="194.0" y="78.0" width="246.7" height="60.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="354.1" y="107.0" width="45.2" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="194.0" y="143.0" width="246.7" height="60.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="354.1" y="172.0" width="45.2" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="456.7" y="51.0" width="262.7" height="165.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="464.7" y="96.0" width="246.7" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="464.7" y="181.0" width="100.3" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="727.3" y="51.0" width="262.7" height="165.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="735.3" y="120.0" width="127.2" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="873.5" y="120.0" width="75.2" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="735.3" y="163.0" width="246.7" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="735.3" y="175.0" width="246.7" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<text x="17.0" y="29.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="rgb(0, 0, 0)">▣ Mentora</text>
+<text x="17.0" y="54.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Dashboard</text>
+<text x="17.0" y="79.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Courses</text>
+<text x="17.0" y="104.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Study Plan</text>
+<text x="17.0" y="129.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Recommendations</text>
+<text x="17.0" y="154.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Quizzes</text>
+<text x="17.0" y="179.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Assistant</text>
+<text x="17.0" y="204.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Notifications</text>
+<text x="17.0" y="229.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Profile</text>
+<text x="17.0" y="284.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">( user )</text>
+<text x="17.0" y="298.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">RU EN KZ</text>
+<text x="186.0" y="27.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="rgb(0, 0, 0)">W8. Quiz list, taking a quiz, result</text>
+<text x="194.0" y="69.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Quizzes</text>
+<text x="202.0" y="96.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Quiz title [your difficult topic]</text>
+<text x="202.0" y="120.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Topic · questions · last result</text>
+<text x="365.1" y="120.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Start</text>
+<text x="202.0" y="161.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Quiz title [your difficult topic]</text>
+<text x="202.0" y="185.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Topic · questions · last result</text>
+<text x="365.1" y="185.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Start</text>
+<text x="464.7" y="69.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Quiz: Recursion</text>
+<text x="464.7" y="87.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">1. Question text</text>
+<text x="464.7" y="118.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">( ) A ( ) B ( ) C ( ) D</text>
+<text x="464.7" y="146.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">2. Question text</text>
+<text x="464.7" y="160.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">( ) A ( ) B ( ) C ( ) D</text>
+<text x="475.7" y="194.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Submit answers</text>
+<text x="735.3" y="69.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Result</text>
+<text x="735.3" y="96.5" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="rgb(0, 0, 0)">3 / 4 · 75%</text>
+<text x="735.3" y="113.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Recommended level: Intermediate</text>
+<text x="746.3" y="133.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">My recommendations</text>
+<text x="884.5" y="133.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Take again</text>
+<text x="735.3" y="154.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Answer review: ✓ / ✗ per question</text>
+<text x="894.9" y="311.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(119, 119, 119)">Mentora wireframe W8</text>
+</svg>

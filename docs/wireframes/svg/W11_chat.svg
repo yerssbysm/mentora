@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="320" viewBox="0 0 1004 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1004.0" height="320.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(51, 51, 51)" stroke-width="2"/>
+<rect x="2.0" y="2.0" width="172.0" height="316.0" rx="0.0" fill="rgb(230, 230, 230)" stroke="none" stroke-width="1"/>
+<rect x="186.0" y="46.0" width="804.0" height="60.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="860.6" y="75.0" width="53.6" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="925.2" y="75.0" width="53.8" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="186.0" y="116.0" width="192.2" height="173.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="194.0" y="145.0" width="77.3" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="194.0" y="173.0" width="176.2" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="185.0" width="176.2" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="197.0" width="176.2" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="194.0" y="209.0" width="176.2" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="386.2" y="116.0" width="403.6" height="173.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="514.2" y="142.0" width="267.6" height="26.0" rx="8.0" fill="rgb(204, 204, 204)" stroke="rgb(136, 136, 136)" stroke-width="1"/>
+<rect x="394.2" y="172.0" width="347.6" height="26.0" rx="8.0" fill="rgb(238, 238, 238)" stroke="rgb(136, 136, 136)" stroke-width="1"/>
+<rect x="514.2" y="202.0" width="267.6" height="26.0" rx="8.0" fill="rgb(204, 204, 204)" stroke="rgb(136, 136, 136)" stroke-width="1"/>
+<rect x="394.2" y="232.0" width="92.7" height="17.0" rx="0.0" fill="rgb(240, 240, 240)" stroke="rgb(119, 119, 119)" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="494.9" y="232.0" width="92.7" height="17.0" rx="0.0" fill="rgb(240, 240, 240)" stroke="rgb(119, 119, 119)" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="595.7" y="232.0" width="92.7" height="17.0" rx="0.0" fill="rgb(240, 240, 240)" stroke="rgb(119, 119, 119)" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="394.2" y="252.0" width="328.9" height="26.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(136, 136, 136)" stroke-width="1"/>
+<rect x="731.1" y="252.0" width="47.7" height="26.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="797.8" y="116.0" width="192.2" height="173.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="805.8" y="217.0" width="176.2" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<rect x="805.8" y="229.0" width="176.2" height="7.0" rx="3.0" fill="rgb(208, 208, 208)" stroke="none" stroke-width="1"/>
+<text x="17.0" y="29.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="rgb(0, 0, 0)">▣ Mentora</text>
+<text x="17.0" y="54.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Dashboard</text>
+<text x="17.0" y="79.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Courses</text>
+<text x="17.0" y="104.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Study Plan</text>
+<text x="17.0" y="129.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Recommendations</text>
+<text x="17.0" y="154.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Quizzes</text>
+<text x="17.0" y="179.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Assistant</text>
+<text x="17.0" y="204.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Notifications</text>
+<text x="17.0" y="229.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Profile</text>
+<text x="17.0" y="284.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">( user )</text>
+<text x="17.0" y="298.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">RU EN KZ</text>
+<text x="186.0" y="27.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="rgb(0, 0, 0)">W11. AI learning assistant</text>
+<text x="194.0" y="64.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Assistant mode</text>
+<text x="871.6" y="88.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Offline</text>
+<text x="936.2" y="88.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Online</text>
+<text x="194.0" y="134.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Conversation history</text>
+<text x="205.0" y="158.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">+ New chat</text>
+<text x="394.2" y="134.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Chat</text>
+<text x="520.2" y="158.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Student question</text>
+<text x="400.2" y="188.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Assistant answer with the student&#x27;s data (weak topic 25%…)</text>
+<text x="520.2" y="218.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Question</text>
+<text x="397.2" y="243.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(0, 0, 0)">suggested question</text>
+<text x="497.9" y="243.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(0, 0, 0)">suggested question</text>
+<text x="598.7" y="243.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(0, 0, 0)">suggested question</text>
+<text x="400.2" y="268.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(119, 119, 119)">Your question (up to 500 characters)</text>
+<text x="742.1" y="265.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Send</text>
+<text x="805.8" y="134.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">What the assistant knows</text>
+<text x="805.8" y="148.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">about you</text>
+<text x="805.8" y="166.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Goal</text>
+<text x="805.8" y="180.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Weak topics + %</text>
+<text x="805.8" y="194.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Weekly plan</text>
+<text x="805.8" y="208.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Courses</text>
+<text x="890.0" y="311.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(119, 119, 119)">Mentora wireframe W11</text>
+</svg>

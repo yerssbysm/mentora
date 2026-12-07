@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="320" viewBox="0 0 1004 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="1004.0" height="320.0" rx="0.0" fill="rgb(255, 255, 255)" stroke="rgb(51, 51, 51)" stroke-width="2"/>
+<rect x="2.0" y="2.0" width="172.0" height="316.0" rx="0.0" fill="rgb(230, 230, 230)" stroke="none" stroke-width="1"/>
+<rect x="186.0" y="51.0" width="398.0" height="230.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="194.0" y="78.0" width="382.0" height="60.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="225.4" y="107.0" width="91.1" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="194.0" y="143.0" width="382.0" height="60.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="225.4" y="172.0" width="91.1" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="194.0" y="208.0" width="382.0" height="60.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="225.4" y="237.0" width="91.1" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<rect x="592.0" y="51.0" width="398.0" height="230.0" rx="4.0" fill="rgb(250, 250, 250)" stroke="rgb(119, 119, 119)" stroke-width="1"/>
+<rect x="600.0" y="164.0" width="47.1" height="20.0" rx="4.0" fill="rgb(217, 217, 217)" stroke="rgb(51, 51, 51)" stroke-width="1"/>
+<text x="17.0" y="29.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="rgb(0, 0, 0)">▣ Mentora</text>
+<text x="17.0" y="54.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Dashboard</text>
+<text x="17.0" y="79.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Courses</text>
+<text x="17.0" y="104.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Study Plan</text>
+<text x="17.0" y="129.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Recommendations</text>
+<text x="17.0" y="154.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Quizzes</text>
+<text x="17.0" y="179.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Assistant</text>
+<text x="17.0" y="204.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Notifications</text>
+<text x="17.0" y="229.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">Profile</text>
+<text x="17.0" y="284.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">( user )</text>
+<text x="17.0" y="298.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">RU EN KZ</text>
+<text x="186.0" y="27.3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="rgb(0, 0, 0)">W10. Notifications and notification settings</text>
+<text x="194.0" y="69.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Notifications  (settings →)</text>
+<text x="202.0" y="96.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">New material on topic «Recursion»: title (level)</text>
+<text x="202.0" y="120.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">date</text>
+<text x="236.4" y="120.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Open material</text>
+<text x="202.0" y="161.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">New material on topic «Recursion»: title (level)</text>
+<text x="202.0" y="185.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">date</text>
+<text x="236.4" y="185.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Open material</text>
+<text x="202.0" y="226.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">New material on topic «Recursion»: title (level)</text>
+<text x="202.0" y="250.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">date</text>
+<text x="236.4" y="250.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Open material</text>
+<text x="600.0" y="69.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="rgb(0, 0, 0)">Notification settings</text>
+<text x="600.0" y="87.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">☑ New materials — when an instructor publishes a material on my</text>
+<text x="600.0" y="101.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">difficult topic</text>
+<text x="600.0" y="129.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">☑ New quizzes — when an instructor creates a quiz on my difficult</text>
+<text x="600.0" y="143.9" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="rgb(0, 0, 0)">topic</text>
+<text x="611.0" y="177.4" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="rgb(0, 0, 0)">Save</text>
+<text x="889.3" y="311.6" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="rgb(119, 119, 119)">Mentora wireframe W10</text>
+</svg>
