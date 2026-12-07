@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Учебный ассистент') }}</h1>
+<p class="muted">{{ _('Спрашивайте о своём плане, слабых темах, материалах и квизах. Ассистент видит только ваши данные.') }}
+</p>
+<div class="modebar card"><div><b>{{ _('Режим ассистента') }}</b><span class="muted small">{% if mode == 'online' %}{{ _('Онлайн: ответы даёт AI на основе ваших данных, нужен интернет.') }}{% else %}{{ _('Офлайн: ответы строятся из ваших данных по шаблонам, интернет не нужен.') }}{% endif %}</span></div>
+<form method="post" action="/chat/mode" class="modeswitch"><input type="hidden" name="conversation_id" value="{{ current.id if current }}">
+<button name="mode" value="offline" class="{{ 'on' if mode == 'offline' }}" aria-pressed="{{ 'true' if mode == 'offline' else 'false' }}">{{ _('Офлайн') }}</button>
+<button name="mode" value="online" class="{{ 'on' if mode == 'online' }}" aria-pressed="{{ 'true' if mode == 'online' else 'false' }}" {% if not provider %}title="{{ _('Онлайн-режим сейчас недоступен') }}"{% endif %}>{{ _('Онлайн') }}</button></form></div>
+<div class="chatgrid">
+<aside class="chatside">
+<a class="btn newchat" href="/chat?new=1">+ {{ _('Новый чат') }}</a>
+<div class="card"><b>{{ _('История разговоров') }}</b>
+{% for c in convs %}<a class="conv {{ 'on' if current and c.id == current.id }}" href="/chat?c={{ c.id }}"><span>{{ c.title }}</span><span class="muted">{{ c.updated_at[:16].replace('T',' ') }} · {{ c.n // 2 }} {{ _('вопр.') }}</span></a>
+{% else %}<p class="muted">{{ _('Разговоров пока нет. Задайте первый вопрос.') }}</p>{% endfor %}</div>
+{% if ctx %}<div class="card ctxcard"><b>{{ _('Что ассистент знает о вас') }}</b>
+<p class="muted">{{ _('Собирается заново перед каждым ответом.') }}{% if ctx.last_quiz %} {{ _('Последний квиз') }}: {{ ctx.last_quiz[:16].replace('T',' ') }}.{% endif %}</p>
+{% if ctx.goals %}<p><b>{{ _('Цель') }}:</b> {{ ctx.goals }}</p>{% endif %}
+<p><b>{{ _('Слабые темы') }}:</b></p>{% for t in ctx.weak %}<div class="ctxrow"><span>{{ t.name }}</span><span class="tag {{ 'bad-tag' if t.percent is not none and t.percent < 50 }}">{{ t.percent ~ '%' if t.percent is not none else _('нет квиза') }}</span></div>{% else %}<p class="muted">—</p>{% endfor %}
+<p><b>{{ _('План на неделю') }}:</b> {% if ctx.plan %}{{ _('{d} из {n} задач выполнено', d=ctx.plan.done, n=ctx.plan.total) }}{% else %}<span class="muted">{{ _('ещё не составлен') }}</span>{% endif %}</p>
+<p><b>{{ _('Курсы') }}:</b> {{ ctx.courses|join(', ') or '—' }}</p></div>{% endif %}
+</aside>
+<section class="chatmain card">
+<div class="msgs">{% for m in messages %}<div class="msg {{ m.role }}" {% if loop.last %}id="last"{% endif %}><div class="who">{{ _('Вы') if m.role == 'user' else _('Ассистент') }} · {{ m.created_at[11:16] }}</div><div class="bubble">{{ m.text }}</div></div>
+{% else %}<div class="empty"><b>{{ _('Начните разговор') }}</b><p class="muted">{{ _('Ассистент уже знает ваши слабые темы и цели, поэтому их не нужно объяснять.') }}</p></div>{% endfor %}</div>
+<div class="chips">{% for s in [_('На чём мне сосредоточиться?'), _('Что у меня сегодня по плану?'), _('Что почитать по Recursion?'), _('Какой квиз пройти?'), _('Как мой прогресс?')] %}<form method="post" action="/chat/send"><input type="hidden" name="conversation_id" value="{{ current.id if current }}"><input type="hidden" name="question" value="{{ s }}"><button class="chip">{{ s }}</button></form>{% endfor %}</div>
+<form method="post" action="/chat/send" class="ask"><input type="hidden" name="conversation_id" value="{{ current.id if current }}">
+<input name="question" maxlength="{{ chat_max }}" value="{{ draft }}" placeholder="{{ _('Ваш вопрос (до {n} символов)', n=chat_max) }}" autocomplete="off" required><button>{{ _('Отправить') }}</button></form>
+</section></div>
+<script>var l=document.getElementById('last'); if(l) l.scrollIntoView({block:'end'});</script>{% endblock %}
