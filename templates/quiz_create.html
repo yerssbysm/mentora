@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Квизы: создание и список') }}</h1>
+<div class="card"><b>{{ _('Создать квиз по теме') }}</b>
+<p class="muted">{{ _('Минимум {a} вопроса, максимум {b}. У каждого вопроса 2–4 варианта и один правильный ответ. Пустые блоки игнорируются.', a=min_q, b=max_q) }}</p>
+<form method="post">
+<div class="grid"><div><label>{{ _('Название квиза') }}</label><input name="title" value="{{ f.get('title','') }}" placeholder="{{ _('Например') }}: Recursion basics quiz" required></div>
+<div><label>{{ _('Тема') }}</label><select name="topic_id">{% for t in topics %}<option value="{{ t.id }}" {{ 'selected' if f.get('topic_id','')|string==t.id|string }}>{{ t.code }} / {{ t.name }}</option>{% endfor %}</select></div></div>
+{% for i in range(1, max_q+1) %}<div class="qblock"><b>{{ _('Вопрос') }} {{ i }}{% if i > min_q %} <span class="muted">({{ _('необязательный') }})</span>{% endif %}</b><br>
+<label>{{ _('Текст вопроса') }}</label><textarea name="q{{ i }}_text" rows="2">{{ f.get('q'~i~'_text','') }}</textarea>
+{% for L in 'ABCD' %}<div class="opt"><input type="radio" name="q{{ i }}_correct" value="{{ L }}" {{ 'checked' if f.get('q'~i~'_correct','')==L }} title="{{ _('Правильный ответ') }}">
+<input name="q{{ i }}_{{ L|lower }}" value="{{ f.get('q'~i~'_'~(L|lower),'') }}" placeholder="{{ _('Вариант') }} {{ L }}"></div>{% endfor %}
+<p class="muted">{{ _('Круглая кнопка слева от варианта = правильный ответ.') }}</p></div>{% endfor %}
+<button>{{ _('Сохранить квиз') }}</button></form></div>
+<div class="card"><b>{{ _('Все квизы') }}</b>{% if quizzes %}<table><tr><th>{{ _('Квиз') }}</th><th>{{ _('Курс / тема') }}</th><th>{{ _('Вопросов') }}</th><th>{{ _('Попыток') }}</th></tr>
+{% for z in quizzes %}<tr><td>{{ z.title }}</td><td>{{ z.code }} / {{ z.topic }}</td><td>{{ z.n }}</td><td>{{ z.attempts }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">{{ _('Квизов пока нет.') }}</p>{% endif %}</div>{% endblock %}

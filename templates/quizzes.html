@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Квизы') }}</h1><p class="muted">{{ _('Короткие тесты по темам. Результат сразу влияет на сложность ваших рекомендаций. Квизы по вашим сложным темам показаны первыми.') }}</p>
+{% for z in quizzes %}<div class="card"><b>{{ z.title }}</b> <span class="tag">{{ z.code }}</span>{% if z.weak %}<span class="tag ok-tag">{{ _('Ваша сложная тема') }}</span>{% endif %}<br>
+{{ _('Тема') }}: {{ z.topic }} &nbsp;|&nbsp; {{ _('Вопросов') }}: {{ z.n }}{% if z.last_percent is not none %} &nbsp;|&nbsp; {{ _('Последний результат') }}: {{ z.last_percent }}%{% endif %}<br><br>
+<a class="btn" href="/quiz/{{ z.id }}">{{ _('Пройти снова') if z.last_percent is not none else _('Начать квиз') }}</a></div>
+{% else %}<div class="card">{{ _('Пока нет доступных квизов. Преподаватель ещё не создал ни одного.') }}</div>{% endfor %}{% endblock %}

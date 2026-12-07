@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>{{ quiz.title }}</h1><p class="muted">{{ _('Тема') }}: {{ quiz.topic }}. {{ _('Выберите один ответ в каждом вопросе — после отправки сразу появится результат.') }}</p>
+<form method="post"><input type="hidden" name="token" value="{{ token }}">
+{% for x in qs %}<div class="card"><b>{{ loop.index }}. {{ x.text }}</b><br><br>
+{% for L in letters %}{% set opt = x['option_' ~ (L|lower)] %}{% if opt %}<label class="chk"><input type="radio" name="ans_{{ x.id }}" value="{{ L }}" {{ 'checked' if chosen.get(x.id)==L }} {{ 'required' if loop.first }}>{{ L }}. {{ opt }}</label>{% endif %}{% endfor %}</div>{% endfor %}
+<button>{{ _('Отправить ответы') }}</button> <a class="btn" href="/quizzes" style="background:#5a7285">{{ _('Отмена') }}</a></form>{% endblock %}

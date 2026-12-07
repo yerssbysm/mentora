@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Результат') }}: {{ r.title }}</h1>
+<div class="card"><div class="score">{{ r.score }} / {{ r.total }}</div><b>{{ r.percent }}%</b> {{ _('правильных ответов по теме «{t}»', t=r.topic) }}
+<div class="bar" style="margin:12px 0"><div style="width:{{ r.percent }}%"></div></div>
+<p>{{ _('Рекомендуемый уровень материалов по этой теме') }}: <span class="tag">{{ target }}</span></p>
+<a class="btn" href="/recommendations">{{ _('Мои рекомендации') }}</a> <a class="btn" href="/quiz/{{ r.quiz_id }}">{{ _('Пройти снова') }}</a> <a class="btn" href="/quizzes" style="background:#5a7285">{{ _('Все квизы') }}</a></div>
+<div class="card"><b>{{ _('Разбор ответов') }}</b>
+{% for a in review %}<div class="rev {{ 'good' if a.ok else 'bad' }}"><b>{{ loop.index }}. {{ a.text }}</b><br>
+{{ _('Ваш ответ') }}: {{ a.chosen }} {{ '✓' if a.ok else '✗' }}{% if not a.ok %}<br>{{ _('Правильный ответ') }}: {{ a.correct }}{% endif %}</div>{% endfor %}</div>{% endblock %}
