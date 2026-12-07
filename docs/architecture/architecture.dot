@@ -1,36 +1,59 @@
 digraph A {
-  graph [rankdir=TB, fontname="Liberation Sans", fontsize=14, nodesep=0.25, ranksep=0.4, bgcolor=white, dpi=220, compound=true];
-  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=12, fillcolor="#FFFFFF", color="#34495E"];
-  edge [fontname="Liberation Sans", fontsize=10, color="#34495E"];
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=13, nodesep=0.3, ranksep=0.42, bgcolor=white, dpi=220, compound=true, newrank=true];
+  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=11, fillcolor="#D5E8D4", color="#82B366"];
+  edge [fontname="Liberation Sans", fontsize=9, color="#333333", fontcolor="#1F3A93"];
 
-  subgraph cluster_client { label="1. Client tier: web browser (laptop / phone)"; style="rounded,filled"; fillcolor="#EAF6F5"; color="#0F8A7E";
-    S [label="Student UI"]; I [label="Instructor UI"]; AD [label="Admin UI"]; }
-  W [label="2. Web server + WSGI (PythonAnywhere, HTTPS)\npythonanywhere_wsgi.py / gunicorn", fillcolor="#F4F6F7"];
-  subgraph cluster_app { label="3. Application tier: Flask application (app.py)"; style="rounded,filled"; fillcolor="#FDF6E3"; color="#B9770E";
-    MW [label="Request pipeline: login_required(role) · refresh_session (US15)\nensure_storage (US21) · language RU / EN / KZ (i18n.py)"];
-    subgraph cluster_mod { label="Feature modules (routes + business rules)"; style="rounded"; color="#B9770E";
-      M1 [label="Profile &\nDashboard\nUS1, US2"]; M2 [label="Materials &\nRecommendations\nUS3, US4, US7, US13"]; M3 [label="Quizzes &\nAnalytics\nUS5, US6, US8"];
-      M4 [label="Notifications\nUS9, US10"]; M5 [label="Study Plan\nUS11, US12"]; M6 [label="Moderation &\nUsers\nUS14–US16"]; M7 [label="AI Assistant\nUS17–US19"];
-      {rank=same; M1 M2 M3 M4} {rank=same; M5 M6 M7}
-      M1 -> M5 [style=invis]; M2 -> M6 [style=invis]; M3 -> M7 [style=invis];
-    }
-    T [label="Presentation layer: Jinja2 templates + style.css\n(responsive layout, US22)"];
-    AS [label="assistant.py: offline rule engine\n+ online client with SYSTEM_PROMPT"];
-    {rank=same; T AS}
+  subgraph cluster_users { label=""; style=invis;
+    U1 [label="Student", shape=none, image="", fillcolor=white, color=white, fontsize=12, style=""];
+    U2 [label="Instructor", shape=none, fontsize=12, style=""];
+    U3 [label="Admin", shape=none, fontsize=12, style=""];
   }
-  subgraph cluster_data { label="4. Data tier (DATA_DIR, persistent disk)"; style="rounded,filled"; fillcolor="#EBF5FB"; color="#2E86C1";
-    DB [label="SQLite database app.db\n(20 tables)", shape=cylinder, fillcolor="#D6EAF8"];
-    FS [label="File storage uploads/\n(material files, photos)", shape=folder, fillcolor="#D6EAF8"]; }
-  G [label="5. External AI service\nGroq API (online mode)", fillcolor="#F5EEF8", color="#7D3C98"];
-  EXT [label="Free official courses\n(CS50, MIT OCW, MDN…)\nhyperlinks only", fillcolor="#F4F6F7", color="#7F8C8D"];
+  B [label=<<font point-size="9">«Client»</font><br/><b>Web browser</b><br/><font point-size="9">laptop / phone, responsive HTML + CSS</font>>, fillcolor="#DAE8FC", color="#6C8EBF"];
 
-  S -> W [dir=both, label=" HTTPS"]; I -> W [dir=both]; AD -> W [dir=both];
-  W -> MW;
-  MW -> M2 [lhead=cluster_mod];
-  M6 -> T [ltail=cluster_mod, label=" render HTML"];
-  M7 -> AS [label=" question +\n context"];
-  AS -> G [style=dashed, label=" HTTPS JSON (no other\n users' data)"];
-  T -> DB [style=invis];
-  M5 -> DB [ltail=cluster_mod, lhead=cluster_data, label=" SQL / files", penwidth=1.6];
-  M4 -> EXT [style=dotted, ltail=cluster_mod];
+  subgraph cluster_sys { label="Mentora – AI-Based Personalized Learning Support System (PythonAnywhere server)"; labeljust=l; fontcolor="#1F3A93"; style="dashed"; color="#82B366";
+    W [label=<<font point-size="9">«Component»</font><br/><b>Web server + WSGI</b><br/><font point-size="9">pythonanywhere_wsgi.py / gunicorn</font>>];
+    G [label=<<font point-size="9">«Component»</font><br/><b>Flask application (app.py)</b><br/><font point-size="9">routing, request pipeline, Jinja2 templates</font>>];
+    M1 [label=<<font point-size="9">«Module»</font><br/><b>Profile &amp; Dashboard</b><br/><font point-size="9">US1, US2</font>>];
+    M2 [label=<<font point-size="9">«Module»</font><br/><b>Materials &amp;<br/>Recommendations</b><br/><font point-size="9">US3, US4, US7, US13</font>>];
+    M3 [label=<<font point-size="9">«Module»</font><br/><b>Quizzes &amp; Analytics</b><br/><font point-size="9">US5, US6, US8</font>>];
+    M4 [label=<<font point-size="9">«Module»</font><br/><b>Notifications</b><br/><font point-size="9">US9, US10</font>>];
+    M5 [label=<<font point-size="9">«Module»</font><br/><b>Study Plan</b><br/><font point-size="9">US11, US12</font>>];
+    M6 [label=<<font point-size="9">«Module»</font><br/><b>Moderation &amp; Users</b><br/><font point-size="9">US14, US15, US16</font>>];
+    M7 [label=<<font point-size="9">«Module»</font><br/><b>AI Assistant</b><br/><font point-size="9">US17, US18, US19<br/>assistant.py</font>>];
+    DB [label=<<b>SQLite DB</b><br/><font point-size="9">app.db, 20 tables</font>>, shape=cylinder, fillcolor="#D5E8D4"];
+    FS [label=<<b>File storage</b><br/><font point-size="9">uploads/</font>>, shape=cylinder, fillcolor="#D5E8D4"];
+    X [shape=plain, style="", label=<<table border="1" color="#999999" bgcolor="#F2F2F2" cellborder="0" cellspacing="6" cellpadding="4">
+      <tr><td><font color="#1F3A93" point-size="12"><b>Cross-cutting services</b></font></td></tr>
+      <tr><td border="1" color="#1F3A93" bgcolor="white" style="rounded"><font color="#1F3A93">Authentication &amp; roles<br/>(login_required, refresh_session)</font></td></tr>
+      <tr><td border="1" color="#1F3A93" bgcolor="white" style="rounded"><font color="#1F3A93">Languages RU / EN / KZ (i18n.py)</font></td></tr>
+      <tr><td border="1" color="#1F3A93" bgcolor="white" style="rounded"><font color="#1F3A93">Health check &amp; error pages (/healthz)</font></td></tr>
+      <tr><td border="1" color="#1F3A93" bgcolor="white" style="rounded"><font color="#1F3A93">Storage setup &amp; migrations (init_db)</font></td></tr>
+      <tr><td><font point-size="9" color="#555555"><i>Every module uses these services:<br/>role check, translation, error handling</i></font></td></tr></table>>];
+    {rank=same; M1 M2 M3 M4 M5 M6 M7}
+    {rank=same; DB FS}
+  }
+  AI [label=<<font point-size="9">«External service»</font><br/><b>Groq Chat Completions API</b><br/><font point-size="9">online assistant mode</font>>, fillcolor="#E1D5E7", color="#9673A6"];
+
+  {U1 U2 U3} -> B [arrowhead=none];
+  B -> W [label=<<b>HTTPS</b><br/>&lt;&lt;HTML / form data&gt;&gt;>];
+  W -> G [label=<<b>WSGI</b>>];
+  G -> {M1 M2 M3 M4 M5 M6 M7};
+  {M1 M3 M4 M5 M6} -> DB [label=""];
+  M2 -> DB [label=<<b>SQL</b> (sqlite3)>];
+  M7 -> DB;
+  M2 -> FS [label=<<b>file I/O</b>>]; M1 -> FS;
+  M7 -> AI [label=<<b>HTTPS</b><br/>&lt;&lt;JSON&gt;&gt;>, style=dashed];
+  {rank=same; G X}
+  G -> X [style=dotted, arrowhead=none, color="#999999"];
+
+  LEG [shape=plain, style="", label=<<table border="1" color="#999999" cellborder="0" cellspacing="4" cellpadding="3" bgcolor="white">
+    <tr><td colspan="4" align="left"><b>LEGEND:</b></td></tr>
+    <tr><td border="1" color="#82B366" bgcolor="#D5E8D4" style="rounded"><font point-size="9">«Component» / «Module»</font></td><td align="left"><font point-size="9">internal part of the system</font></td>
+        <td border="1" color="#82B366" bgcolor="#D5E8D4"><font point-size="9">cylinder</font></td><td align="left"><font point-size="9">database / file storage</font></td></tr>
+    <tr><td border="1" color="#9673A6" bgcolor="#E1D5E7" style="rounded"><font point-size="9">«External service»</font></td><td align="left"><font point-size="9">outside system, over the Internet</font></td>
+        <td border="1" color="#1F3A93" style="rounded"><font point-size="9" color="#1F3A93">blue box</font></td><td align="left"><font point-size="9">cross-cutting service</font></td></tr>
+    <tr><td><font color="#1F3A93" point-size="9"><b>PROTOCOL</b> &lt;&lt;MESSAGE&gt;&gt;</font><br/>────────▶</td><td align="left"><font point-size="9">synchronous call over PROTOCOL<br/>with MESSAGE format</font></td>
+        <td>- - - - - ▶</td><td align="left"><font point-size="9">optional call (online mode only)</font></td></tr></table>>];
+  DB -> LEG [style=invis]; FS -> LEG [style=invis];
+
 }
