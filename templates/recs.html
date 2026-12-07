@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Рекомендации') }}</h1><p class="muted">{{ _('На основе ваших сложных тем, прогресса и результатов квизов:') }}</p>
+<form method="get" class="card topicpick"><label for="topic">{{ _('Тема') }}</label>
+<select id="topic" name="topic" onchange="this.form.submit()"><option value="">{{ _('Все мои сложные темы (из профиля)') }}</option>
+{% for t in topics %}<option value="{{ t.id }}" {{ 'selected' if chosen and chosen.id == t.id }}>{{ t.code }} — {{ t.name }}</option>{% endfor %}</select>
+<noscript><button>{{ _('Показать') }}</button></noscript></form>
+{% if summary %}<div class="card"><b>{{ _('Ваш уровень по сложным темам') }}</b><table><tr><th>{{ _('Тема') }}</th><th>{{ _('Последний квиз') }}</th><th>{{ _('Рекомендуемый уровень') }}</th></tr>
+{% for s in summary %}<tr><td>{{ s.name }}</td>
+{% if s.percent is not none %}<td>{{ s.percent }}%</td><td><span class="tag">{{ s.target }}</span></td>
+{% else %}<td colspan="2" class="muted">{{ _('Нет данных') }} — <a href="/quizzes">{{ _('пройдите квиз') }}</a>, {{ _('чтобы подобрать сложность') }}</td>{% endif %}</tr>{% endfor %}</table></div>{% endif %}
+{% for m in recs %}<div class="card"><b>{{ m.title }}</b> <span class="tag">{{ m.difficulty }}</span>{% if m.match %} <span class="tag ok-tag">{{ _('Подходит вашему уровню') }}</span>{% endif %}{% if m.n_ratings %} <span class="stars-static">★ {{ '%.1f'|format(m.avg_rating) }}</span> <span class="muted">({{ m.n_ratings }})</span>{% endif %}<br>{{ _('Тема') }}: {{ m.topic }}<br><span class="muted">{{ _('Reason') }}: {{ m.reason }}</span><br><br>
+<a class="btn" href="/material/{{ m.id }}">{{ _('Открыть и оценить') }}</a> <a class="btn" href="/status/{{ m.id }}/completed">{{ _('Отметить завершённым') }}</a></div>
+{% else %}{% if chosen %}<div class="card empty-state"><b>{{ _('По теме «{t}» материалов пока нет', t=chosen.name) }}</b><p class="muted">{{ _('Преподаватель ещё не опубликовал материалы по этой теме, или вы уже прошли все. Мы пришлём уведомление, когда появится новый материал по вашей сложной теме.') }}</p><a class="btn" href="/recommendations">{{ _('Все мои сложные темы (из профиля)') }}</a></div>
+{% else %}<div class="card">{{ _('Нет рекомендаций: выберите сложные темы в профиле или вы уже прошли все материалы.') }} <a href="/profile">{{ _('Profile') }}</a></div>{% endif %}{% endfor %}{% endblock %}

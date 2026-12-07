@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% import "_brand.html" as brand %}{% block body %}<div class="authwrap">
+<section class="authside">
+  <div class="authbrand">{{ brand.mark('lg') }}<span class="wordmark">Mentora</span></div>
+  <div class="authslogan"><h2>{{ _('Твой путь.') }}<br><span>{{ _('Твой темп.') }}</span></h2>
+  <p class="authlead">{{ _('Курсы, квизы и учебный план, которые растут вместе с тобой.') }}</p></div>
+</section>
+<section class="card authcard"><h1>{{ _('Вход') }}</h1><p class="muted">{{ _('Войдите с университетской почтой') }}</p>
+<form method="post"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" placeholder="name@sdu.edu.kz" required autofocus>
+<div class="pwlabel"><label for="password">{{ _('Пароль') }}</label><a href="/forgot">{{ _('Забыли пароль?') }}</a></div>
+<div class="pwfield"><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwtoggle" aria-label="{{ _('Показать пароль') }}" onclick="var i=document.getElementById('password');i.type=i.type==='password'?'text':'password'">👁</button></div>
+<button class="wide">{{ _('Войти') }}</button></form>
+<p class="authalt">{{ _('Нет аккаунта?') }} <a href="/register">{{ _('Зарегистрироваться') }}</a></p></section></div>{% endblock %}

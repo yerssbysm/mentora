@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<div class="authwrap single"><section class="card authcard"><h1>{{ _('Регистрация студента') }}</h1>
+<p class="muted">{{ _('Создайте аккаунт, заполните профиль и выберите первый курс.') }}</p>
+<form method="post"><label for="full_name">{{ _('Полное имя') }}</label><input id="full_name" name="full_name" autocomplete="name" required>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@sdu.edu.kz" required>
+<label for="password">{{ _('Пароль') }}</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="4" required>
+<button class="wide">{{ _('Создать аккаунт') }}</button></form>
+<p class="authalt">{{ _('Уже есть аккаунт?') }} <a href="/login">{{ _('Войти') }}</a></p></section></div>{% endblock %}

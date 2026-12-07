@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Мой прогресс') }}</h1>
+<div class="card"><b>{{ _('Информация о студенте') }}</b>
+<p class="muted" style="margin-top:8px">{{ u.full_name }} &nbsp;|&nbsp; {{ u.email }}{% if p.student_id_no %} &nbsp;|&nbsp; № {{ p.student_id_no }}{% endif %}{% if p.phone %} &nbsp;|&nbsp; {{ p.phone }}{% endif %}</p></div>
+<div class="card cardhead"><div><b>{{ _('План на неделю') }}</b> <span class="muted">— {{ _('задачи по самым слабым темам, распределённые по дням.') }}</span></div><a class="btn" href="/plan">{{ _('Мой план') }}</a></div>
+<div class="card"><b>{{ _('Выполнено {a} из {b} материалов ({p}%)', a=done|length, b=mats|length, p=pct) }}</b><div class="bar"><div style="width:{{ pct }}%"></div></div>
+{% if not done %}<p class="empty-state muted">{{ _('Вы ещё не завершили ни одного материала. Откройте рекомендации и отметьте первый материал завершённым — прогресс появится здесь.') }} <a href="/recommendations">{{ _('Recommendations') }}</a></p>{% endif %}</div>
+{% if per_course %}<div class="card"><b>{{ _('Прогресс по курсам') }}</b><table><tr><th>{{ _('Курс') }}</th><th>{{ _('Выполнено') }}</th><th style="min-width:110px">%</th><th>{{ _('Осталось пройти') }}</th></tr>
+{% for c in per_course %}<tr class="course-row"><td><b>{{ c.code }}</b><br><span class="muted">{{ c.title }}</span></td><td>{{ c.done }} / {{ c.total }}</td>
+<td>{{ c.pct }}%<div class="bar"><div style="width:{{ c.pct }}%"></div></div></td>
+<td>{% for t in c.left %}<span class="tag">{{ t }}</span>{% else %}<span class="tag ok-tag">{{ _('Все темы пройдены') }}</span>{% endfor %}</td></tr>{% endfor %}</table></div>{% endif %}
+<div class="grid"><div class="card"><b>{{ _('Текущие курсы') }}</b><p>{% for c in courses %}<span class="tag">{{ c.code }}</span>{% else %}—{% endfor %}</p></div>
+<div class="card"><b>{{ _('Слабые темы') }}</b><p>{% for w in weak %}<span class="tag">{{ w.name }}</span>{% else %}—{% endfor %}</p></div>
+<div class="card"><b>{{ _('Цели') }}</b><p>{{ p.learning_goals or '—' }}</p></div></div>
+<div class="card"><b>{{ _('Результаты квизов') }}</b>{% if results %}<table><tr><th>{{ _('Квиз') }}</th><th>{{ _('Тема') }}</th><th>{{ _('Результат') }}</th><th>{{ _('Дата') }}</th><th></th></tr>
+{% for r in results %}<tr><td>{{ r.title }}</td><td>{{ r.topic }}</td><td>{{ r.score }}/{{ r.total }} ({{ r.percent }}%)</td><td>{{ r.taken_at[:10] }}</td><td><a class="btn" href="/quiz/result/{{ r.id }}">{{ _('Подробнее') }}</a></td></tr>{% endfor %}</table>
+{% else %}<p class="muted">{{ _('Вы ещё не проходили квизы.') }} <a href="/quizzes">{{ _('Пройти первый квиз') }}</a></p>{% endif %}</div>
+<div class="card"><b>{{ _('Материалы и статус') }}</b><table><tr><th>{{ _('Материал') }}</th><th>{{ _('Тема') }}</th><th>{{ _('Уровень') }}</th><th>{{ _('Статус') }}</th><th></th></tr>
+{% for m in mats %}<tr><td>{{ m.title }}</td><td>{{ m.topic }}</td><td>{{ m.difficulty }}</td>
+<td>{{ _({'completed':'Завершён','in_progress':'В процессе','not_started':'Не начат'}[m.status]) }}</td>
+<td><a class="btn" href="/material/{{ m.id }}" style="background:#5a7285">{{ _('Оценить') }}</a> {% if m.status!='completed' %}<a class="btn" href="/status/{{ m.id }}/completed">{{ _('Завершить') }}</a>{% if m.status=='not_started' %} <a class="btn" href="/status/{{ m.id }}/in_progress">{{ _('Начать') }}</a>{% endif %}{% endif %}</td></tr>{% endfor %}</table></div>{% endblock %}

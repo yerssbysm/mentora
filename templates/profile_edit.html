@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Редактирование профиля') if p else _('Профиль студента') }}</h1>
+{% if not p %}<p class="muted">{{ _('Заполните профиль: по нему система подбирает материалы, квизы и учебный план.') }}</p>{% endif %}
+<form method="post" action="/profile">
+<div class="card"><h2>{{ _('Информация о студенте') }}</h2>
+<div class="grid">
+<div><label>{{ _('Полное имя') }}</label><input name="full_name" value="{{ u.full_name }}" required></div>
+<div><label>Email</label><input name="email" type="email" value="{{ u.email }}" required></div>
+<div><label>{{ _('Студенческий номер') }}</label><input name="student_id_no" value="{{ p.student_id_no or '' if p }}" placeholder="{{ _('Например: 210103999') }}"></div>
+<div><label>{{ _('Телефон') }}</label><input name="phone" value="{{ p.phone or '' if p }}" placeholder="+7 7__ ___ __ __"></div>
+</div>
+<label>{{ _('О себе') }} <span class="muted small">({{ _('до {n} символов', n=bio_max) }})</span></label><textarea name="bio" rows="3" maxlength="{{ bio_max }}" placeholder="{{ _('Например: студент 3 курса, интересуюсь алгоритмами и backend-разработкой') }}">{{ p.bio or '' if p }}</textarea></div>
+
+<div class="card"><h2>{{ _('Учёба') }}</h2><div class="grid">
+<div><label>{{ _('Факультет') }}</label><select name="faculty"><option value="">—</option>{% for f in faculties %}<option value="{{ f }}" {{ 'selected' if p and p.faculty == f }}>{{ _(f) }}</option>{% endfor %}</select></div>
+<div><label>{{ _('Специальность') }}</label><input name="specialty" maxlength="60" value="{{ p.specialty or '' if p }}" placeholder="{{ _('Например: Information Systems') }}"></div>
+<div><label>{{ _('Курс') }}</label><select name="study_year"><option value="">—</option>{% for y in range(1, 7) %}<option value="{{ y }}" {{ 'selected' if p and p.study_year == y|string }}>{{ _('{n} курс', n=y) }}</option>{% endfor %}</select></div>
+<div><label>{{ _('Группа') }}</label><input name="group_name" maxlength="60" value="{{ p.group_name or '' if p }}" placeholder="IS-23-1"></div>
+</div></div>
+
+<div class="card"><h2>{{ _('Контакты и ссылки') }}</h2><div class="grid">
+<div><label>Telegram</label><input name="telegram" value="{{ '@' ~ p.telegram if p and p.telegram else '' }}" placeholder="@sdu_student"></div>
+<div><label>GitHub</label><input name="github" value="{{ p.github or '' if p }}" placeholder="github.com/username"></div>
+<div><label>LinkedIn</label><input name="linkedin" value="{{ 'linkedin.com/in/' ~ p.linkedin if p and p.linkedin else '' }}" placeholder="linkedin.com/in/username"></div>
+</div></div>
+
+<div class="card"><label>{{ _('Цели обучения') }} *</label><textarea name="learning_goals" rows="3" placeholder="{{ _('Например: сдать экзамен на A, понять рекурсию') }}">{{ p.learning_goals or '' if p }}</textarea></div>
+<div class="grid"><div class="card"><label>{{ _('Текущие курсы') }} *</label>{% for c in courses %}<label class="chk"><input type="checkbox" name="courses" value="{{ c.id }}" {{ 'checked' if c.id in sc }}>{{ c.code }} — {{ c.title }}</label>{% endfor %}</div>
+<div class="card"><label>{{ _('Сложные темы') }} *</label>{% for t in topics %}<label class="chk"><input type="checkbox" name="topics" value="{{ t.id }}" {{ 'checked' if t.id in st }}>{{ t.name }} <span class="muted">({{ t.code }})</span></label>{% endfor %}</div></div>
+<div class="formbar"><button>{{ _('Сохранить профиль') }}</button>{% if p and p.learning_goals is defined and request.method == 'GET' %} <a class="btn ghost" href="/profile">{{ _('Отмена') }}</a>{% endif %}</div></form>{% endblock %}

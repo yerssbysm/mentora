@@ -1,0 +1,60 @@
+{% import "_brand.html" as brand %}<!doctype html><html lang="{{ lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213d"><title>Mentora</title><link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}"><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+{% set icons = {
+ 'dashboard': 'M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z',
+ 'plan': 'M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h4v-2zm6 0v2h4v-2zm-6 4v2h4v-2z',
+ 'recs': 'M12 2 9.2 8.6 2 9.2l5.5 4.7L5.8 21 12 17.3 18.2 21l-1.7-7.1L22 9.2l-7.2-.6z',
+ 'quiz': 'M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-8.6 13.4L6 12l1.4-1.4 3 3 6.2-6.2L18 8.8z',
+ 'chat': 'M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2zm3 6v2h10V9zm0 4v2h7v-2z',
+ 'bell': 'M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3a1.5 1.5 0 0 0-3 0v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1z',
+ 'user': 'M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5v3h18v-3c0-2.8-4.6-5-9-5z',
+ 'upload': 'M5 20h14v-2H5zm7-16-6 6h4v6h4v-6h4z',
+ 'chart': 'M4 20h16v2H2V2h2zm3-3V9h3v8zm5 0V5h3v12zm5 0v-6h3v6z',
+ 'shield': 'M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z',
+ 'users': 'M16 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm0 2c-3 0-7 1.5-7 4.5V20h14v-2.5C15 14.5 11 13 8 13zm8 0c-.4 0-.8 0-1.2.1 1.4 1 2.2 2.4 2.2 4.4V20h6v-2.5c0-3-4-4.5-7-4.5z',
+ 'logout': 'M10 17v-3H3v-4h7V7l5 5zm2-15h7a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-7v-2h7V4h-7z',
+ 'book': 'M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5a1 1 0 0 0 0 2H20v1H6.5A2.5 2.5 0 0 1 4 19.5zM8 6v2h8V6z'} %}
+{% macro ico(name) %}<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icons[name] }}"/></svg>{% endmacro %}
+{% macro item(href, icon, label, count=0) %}<a href="{{ href }}">{{ ico(icon) }}<span>{{ label }}</span>{% if count %}<span class="badge">{{ count }}</span>{% endif %}</a>{% endmacro %}
+<body class="{{ 'app' if session.uid else 'guest' }} {% block bodyclass %}{% endblock %}">
+{% set todo = (unread or 0) + (admin_todo or 0) %}
+{% if session.uid %}
+<input type="checkbox" id="navt" class="navt" aria-hidden="true">
+<header class="topbar"><label for="navt" class="navbtn" aria-label="{{ _('Меню') }}"><span></span><span></span><span></span>{% if todo %}<i class="dot"></i>{% endif %}</label>
+{{ brand.logo() }}</header>
+<label for="navt" class="scrim" aria-hidden="true"></label>
+<nav class="sidebar">{{ brand.logo() }}
+<div class="navlinks">
+{% if session.role=='student' %}<p class="navlabel">{{ _('Обучение') }}</p>
+{{ item('/dashboard', 'dashboard', _('Dashboard')) }}{{ item('/courses', 'book', _('Курсы')) }}{{ item('/plan', 'plan', _('Study Plan')) }}{{ item('/recommendations', 'recs', _('Recommendations')) }}{{ item('/quizzes', 'quiz', _('Quizzes')) }}{{ item('/chat', 'chat', _('Assistant')) }}
+<p class="navlabel">{{ _('Аккаунт') }}</p>{{ item('/notifications', 'bell', _('Notifications'), unread) }}{{ item('/profile', 'user', _('Profile')) }}
+{% elif session.role=='admin' %}<p class="navlabel">{{ _('Администрирование') }}</p>{{ item('/admin/materials', 'shield', _('Материалы'), admin_todo) }}{{ item('/admin/users', 'users', _('Пользователи')) }}
+{% else %}<p class="navlabel">{{ _('Преподавание') }}</p>{{ item('/instructor', 'upload', _('Instructor')) }}{{ item('/instructor/quiz', 'quiz', _('Quizzes')) }}{{ item('/instructor/analytics', 'chart', _('Analytics')) }}{% endif %}
+</div>
+<div class="sidefoot">
+<a class="me" href="{{ '/profile' if session.role=='student' else '#' }}">{% if me_photo %}<img class="avatar sm" src="/avatar/{{ me_photo }}" alt="">{% else %}<span class="avatar sm initials">{{ me_initials }}</span>{% endif %}
+<span class="who"><b>{{ session.name }}</b><small>{{ _(session.role|capitalize) }}</small></span></a>
+<div class="sidefoot-row"><span class="langs">{% for code, label in langs.items() %}<a href="/lang/{{ code }}" class="{{ 'on' if code == lang }}" title="{{ label[1] }}">{{ label[0] }}</a>{% endfor %}</span>
+<a class="logout" href="/logout" title="{{ _('Выйти') }}">{{ ico('logout') }}<span>{{ _('Выйти') }}</span></a></div></div>
+</nav>
+{% else %}
+<header class="guestbar">{{ brand.logo() }}
+<span class="langs">{% for code, label in langs.items() %}<a href="/lang/{{ code }}" class="{{ 'on' if code == lang }}" title="{{ label[1] }}">{{ label[0] }}</a>{% endfor %}</span></header>
+{% endif %}
+<div class="shell"><main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<footer>Mentora · AI-Based Personalized Learning Support System · 2026</footer></div>
+<script>
+/* every table can scroll sideways inside its card on a small screen instead of pushing the page wider */
+document.querySelectorAll('main table').forEach(function (t) {
+  if (t.parentElement.classList.contains('tablewrap')) return;
+  var w = document.createElement('div'); w.className = 'tablewrap'; t.parentNode.insertBefore(w, t); w.appendChild(t);
+  if (w.scrollWidth > w.clientWidth + 2) {
+    var h = document.createElement('div'); h.className = 'scrollhint'; h.textContent = {{ _('Прокрутите таблицу вбок')|tojson }} + ' →';
+    w.parentNode.insertBefore(h, w);
+    w.addEventListener('scroll', function () { if (w.scrollLeft > 20) h.classList.add('gone'); }, {passive: true});
+  }
+});
+/* highlight the current page in the menu */
+document.querySelectorAll('.navlinks a').forEach(function (a) { var h = a.getAttribute('href');
+  if (h === location.pathname || (h === '/courses' && /^\/(course|material)\//.test(location.pathname))) a.classList.add('cur'); });
+</script></body></html>
