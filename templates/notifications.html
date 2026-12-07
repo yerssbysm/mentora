@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Уведомления') }}</h1>
+<p class="muted">{{ _('Мы сообщаем о новых материалах и квизах только по вашим сложным темам.') }} <a href="/notifications/settings">{{ _('Настройки уведомлений') }}</a></p>
+{% for n in items %}<div class="card {{ 'unread' if not n.is_read }}">{% if not n.is_read %}<span class="tag ok-tag">{{ _('Новое') }}</span> {% endif %}<b>{{ n.message }}</b><br>
+<span class="muted">{{ n.created_at[:16].replace('T', ' ') }}</span><br><br><a class="btn" href="{{ n.link }}">{{ n.label }}</a></div>
+{% else %}<div class="card">{{ _('Пока нет уведомлений. Когда преподаватель добавит материал или квиз по вашей сложной теме, он появится здесь. Сложные темы выбираются в профиле.') }} <a href="/profile">{{ _('Profile') }}</a></div>{% endfor %}{% endblock %}

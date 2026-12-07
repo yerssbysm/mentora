@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Аналитика обучения') }}</h1>
+<p class="muted">{{ _('Сводка по всем студентам: темы, в которых студенты ошибаются чаще всего, стоят первыми. Имена студентов здесь не показываются.') }}</p>
+{% if topics %}
+<div class="grid"><div class="card"><b>{{ _('Попыток квизов') }}</b><div class="score">{{ totals.attempts }}</div></div>
+<div class="card"><b>{{ _('Студентов прошли квизы') }}</b><div class="score">{{ totals.students }}</div></div>
+<div class="card"><b>{{ _('Тем с результатами') }}</b><div class="score">{{ topics|length }}</div></div></div>
+<div class="card"><b>{{ _('Темы по среднему результату (от самых слабых)') }}</b>
+<table><tr><th>#</th><th>{{ _('Курс / тема') }}</th><th>{{ _('Средний балл') }}</th><th></th><th>{{ _('Попыток') }}</th><th>{{ _('Студентов') }}</th><th>{{ _('Материалов') }}</th><th>{{ _('Статус') }}</th></tr>
+{% for t in topics %}<tr><td>{{ loop.index }}</td><td>{{ t.code }} / {{ t.topic }}</td><td><b>{{ t.avg_percent|int }}%</b></td>
+<td style="width:22%"><div class="bar"><div style="width:{{ t.avg_percent|int }}%"></div></div></td>
+<td>{{ t.attempts }}</td><td>{{ t.students }}</td><td>{{ t.materials }}</td>
+<td>{% if t.avg_percent < low %}<span class="tag bad-tag">{{ _('Нужна помощь') }}</span>{% elif t.avg_percent < high %}<span class="tag">{{ _('Средне') }}</span>{% else %}<span class="tag ok-tag">{{ _('Хорошо') }}</span>{% endif %}</td></tr>{% endfor %}</table>
+<p class="muted">{{ _('Средний балл считается по всем попыткам. «Нужна помощь» — средний балл ниже {low}%. Если материалов по такой теме мало, стоит добавить новые на странице материалов.', low=low) }} <a href="/instructor">{{ _('Instructor') }}</a></p></div>
+<div class="card"><b>{{ _('Самые сложные вопросы') }}</b>{% if hard %}<table><tr><th>{{ _('Вопрос') }}</th><th>{{ _('Тема') }}</th><th>{{ _('Ошибок') }}</th></tr>
+{% for h in hard %}<tr><td>{{ h.text }}</td><td>{{ h.topic }}</td><td>{{ _('{w} из {a}', w=h.wrong, a=h.answers) }} ({{ h.wrong_pct|int }}%)</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">{{ _('Пока нет ошибочных ответов.') }}</p>{% endif %}</div>
+{% else %}<div class="card">{{ _('Пока нет данных: ни один студент ещё не прошёл квиз. Как только появятся результаты, здесь появится рейтинг тем.') }}</div>{% endif %}{% endblock %}

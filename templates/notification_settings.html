@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Настройки уведомлений') }}</h1>
+<p class="muted">{{ _('По умолчанию все уведомления включены. Изменения действуют сразу для следующего уведомления.') }}</p>
+<form method="post"><div class="card">
+{% for key, (title, desc) in types.items() %}<label class="chk"><input type="checkbox" name="{{ key }}" {{ 'checked' if prefs[key] }}><b>{{ _(title) }}</b><br><span class="muted" style="margin-left:26px">{{ _(desc) }}</span></label><br>{% endfor %}
+<button>{{ _('Сохранить') }}</button> <a class="btn" href="/notifications" style="background:#5a7285">{{ _('К уведомлениям') }}</a></div></form>{% endblock %}
