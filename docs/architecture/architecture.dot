@@ -1,0 +1,36 @@
+digraph A {
+  graph [rankdir=TB, fontname="Liberation Sans", fontsize=14, nodesep=0.25, ranksep=0.4, bgcolor=white, dpi=220, compound=true];
+  node [shape=box, style="rounded,filled", fontname="Liberation Sans", fontsize=12, fillcolor="#FFFFFF", color="#34495E"];
+  edge [fontname="Liberation Sans", fontsize=10, color="#34495E"];
+
+  subgraph cluster_client { label="1. Client tier: web browser (laptop / phone)"; style="rounded,filled"; fillcolor="#EAF6F5"; color="#0F8A7E";
+    S [label="Student UI"]; I [label="Instructor UI"]; AD [label="Admin UI"]; }
+  W [label="2. Web server + WSGI (PythonAnywhere, HTTPS)\npythonanywhere_wsgi.py / gunicorn", fillcolor="#F4F6F7"];
+  subgraph cluster_app { label="3. Application tier: Flask application (app.py)"; style="rounded,filled"; fillcolor="#FDF6E3"; color="#B9770E";
+    MW [label="Request pipeline: login_required(role) · refresh_session (US15)\nensure_storage (US21) · language RU / EN / KZ (i18n.py)"];
+    subgraph cluster_mod { label="Feature modules (routes + business rules)"; style="rounded"; color="#B9770E";
+      M1 [label="Profile &\nDashboard\nUS1, US2"]; M2 [label="Materials &\nRecommendations\nUS3, US4, US7, US13"]; M3 [label="Quizzes &\nAnalytics\nUS5, US6, US8"];
+      M4 [label="Notifications\nUS9, US10"]; M5 [label="Study Plan\nUS11, US12"]; M6 [label="Moderation &\nUsers\nUS14–US16"]; M7 [label="AI Assistant\nUS17–US19"];
+      {rank=same; M1 M2 M3 M4} {rank=same; M5 M6 M7}
+      M1 -> M5 [style=invis]; M2 -> M6 [style=invis]; M3 -> M7 [style=invis];
+    }
+    T [label="Presentation layer: Jinja2 templates + style.css\n(responsive layout, US22)"];
+    AS [label="assistant.py: offline rule engine\n+ online client with SYSTEM_PROMPT"];
+    {rank=same; T AS}
+  }
+  subgraph cluster_data { label="4. Data tier (DATA_DIR, persistent disk)"; style="rounded,filled"; fillcolor="#EBF5FB"; color="#2E86C1";
+    DB [label="SQLite database app.db\n(20 tables)", shape=cylinder, fillcolor="#D6EAF8"];
+    FS [label="File storage uploads/\n(material files, photos)", shape=folder, fillcolor="#D6EAF8"]; }
+  G [label="5. External AI service\nGroq API (online mode)", fillcolor="#F5EEF8", color="#7D3C98"];
+  EXT [label="Free official courses\n(CS50, MIT OCW, MDN…)\nhyperlinks only", fillcolor="#F4F6F7", color="#7F8C8D"];
+
+  S -> W [dir=both, label=" HTTPS"]; I -> W [dir=both]; AD -> W [dir=both];
+  W -> MW;
+  MW -> M2 [lhead=cluster_mod];
+  M6 -> T [ltail=cluster_mod, label=" render HTML"];
+  M7 -> AS [label=" question +\n context"];
+  AS -> G [style=dashed, label=" HTTPS JSON (no other\n users' data)"];
+  T -> DB [style=invis];
+  M5 -> DB [ltail=cluster_mod, lhead=cluster_data, label=" SQL / files", penwidth=1.6];
+  M4 -> EXT [style=dotted, ltail=cluster_mod];
+}
