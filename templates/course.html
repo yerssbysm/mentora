@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<p class="crumbs"><a href="/courses">{{ _('Каталог курсов') }}</a> › {{ c.code }}</p>
+<section class="chero">
+  <div class="chero-text"><span class="ccode">{{ c.code }} · {{ c.level }}</span><h1>{{ c.title }}</h1><p>{{ c.description }}</p>
+    <div class="cmeta light"><span>📘 {{ _('{n} уроков', n=stats.lessons) }}</span><span>📝 {{ _('{n} квиза', n=stats.quizzes) }}</span><span>⏱ {{ (stats.minutes / 60)|round(1) }} {{ _('ч') }}</span></div></div>
+  <div class="chero-card">
+    {% if enrolled %}<b>{{ _('Ваш прогресс') }}</b><div class="score">{{ stats.pct }}%</div><div class="bar"><div style="width:{{ stats.pct }}%"></div></div>
+      <p class="muted">{{ _('{d} из {n} шагов выполнено', d=stats.done, n=stats.total) }}</p>
+      {% if stats.next %}<a class="btn wide" href="{{ '/material/' ~ stats.next.id if stats.next.kind == 'lesson' else '/quiz/' ~ stats.next.id }}">{{ _('Продолжить') if stats.done else _('Начать обучение') }} →</a>
+      <p class="muted small">{{ _('Дальше') }}: {{ stats.next.title }}</p>{% else %}<p class="tag ok-tag">🎉 {{ _('Курс пройден!') }}</p>{% endif %}
+      <form method="post" action="/course/{{ c.id }}/leave"><button class="linkbtn">{{ _('Покинуть курс') }}</button></form>
+    {% else %}<b>{{ _('Бесплатный курс') }}</b><p class="muted">{{ _('Запишитесь, чтобы курс появился в вашем профиле, плане и прогрессе.') }}</p>
+      <form method="post" action="/course/{{ c.id }}/enroll"><button class="wide">{{ _('Записаться на курс') }}</button></form>{% endif %}
+    {% if c.provider_url %}<p class="muted small source">{{ _('Дополнительно: бесплатный курс') }} <a href="{{ c.provider_url }}" target="_blank" rel="noopener">{{ c.provider }} ↗</a></p>{% endif %}
+  </div>
+</section>
+<h2>{{ _('Программа курса') }}</h2>
+{% for t in outline %}{% set tl = loop.index %}<div class="card module"><div class="modhead"><span class="modnum">{{ tl }}</span><h3>{{ t.name }}</h3></div>
+<ol class="steps">{% for l in t.lessons %}<li class="{{ 'done' if l.progress == 'completed' }}"><a href="/material/{{ l.id }}"><span class="sicon">{{ '✓' if l.progress == 'completed' else '📘' }}</span><span class="stitle">{{ l.title }}</span><span class="smeta">{{ l.difficulty }}{% if l.minutes %} · {{ l.minutes }} {{ _('мин') }}{% endif %}</span></a></li>{% endfor %}
+{% if t.quiz %}<li class="{{ 'done' if t.quiz.last is not none }}"><a href="/quiz/{{ t.quiz.id }}"><span class="sicon">{{ '✓' if t.quiz.last is not none else '📝' }}</span><span class="stitle">{{ _('Квиз') }}: {{ t.quiz.title }}</span><span class="smeta">{{ _('{n} вопросов', n=t.quiz.n) }}{% if t.quiz.last is not none %} · <b>{{ t.quiz.last }}%</b>{% endif %}</span></a></li>{% endif %}
+</ol></div>{% endfor %}{% endblock %}

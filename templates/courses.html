@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<div class="pagehead"><div><h1>{{ _('Каталог курсов') }}</h1>
+<p class="muted">{{ _('10 курсов по IT, которые обычно изучают в университете. Выберите курс, запишитесь и проходите уроки и квизы по порядку — прогресс сохраняется.') }}</p></div></div>
+<div class="coursegrid">{% for c in cards %}
+<a class="ccard" href="/course/{{ c.id }}">
+  <div class="cbanner b{{ loop.index0 % 6 }}"><span class="ccode">{{ c.code }}</span>{% if c.enrolled %}<span class="cflag">✓ {{ _('Вы записаны') }}</span>{% endif %}</div>
+  <div class="cbody"><h3>{{ c.title }}</h3>
+    <p class="muted">{{ c.description }}</p>
+    <div class="ctopics">{% for t in c.topics %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+    <div class="cmeta"><span>📘 {{ _('{n} уроков', n=c.stats.lessons) }}</span><span>📝 {{ _('{n} квиза', n=c.stats.quizzes) }}</span><span>⏱ {{ (c.stats.minutes / 60)|round(1) }} {{ _('ч') }}</span><span class="lvl">{{ c.level }}</span></div>
+    {% if c.enrolled %}<div class="cprog"><div class="bar"><div style="width:{{ c.stats.pct }}%"></div></div><span>{{ c.stats.pct }}%</span></div>{% endif %}
+  </div></a>
+{% endfor %}</div>{% endblock %}

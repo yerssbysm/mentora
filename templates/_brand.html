@@ -1,0 +1,3 @@
+{# Mentora brand mark: a graduation cap with a small spark (white on the teal gradient). #}
+{% macro mark(cls='') %}<span class="logomark {{ cls }}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 4 1.5 8.6 11 13.2l7.6-3.7V15h1.9V8.6zM5.3 11.7v3.6c0 1.6 2.6 3.2 5.7 3.2s5.7-1.6 5.7-3.2v-3.6L11 14.5z"/><path class="spark" d="M20.3 1.2l.55 1.45 1.45.55-1.45.55-.55 1.45-.55-1.45-1.45-.55 1.45-.55z"/></svg></span>{% endmacro %}
+{% macro logo(small=False) %}<a class="logo" href="/">{{ mark() }}<span class="wordmark">Mentora</span></a>{% endmacro %}

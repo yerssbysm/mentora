@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% block body %}
+<section class="pcard">
+  <div class="pcover"></div>
+  <div class="phead">
+    <div class="pava">{% if p.photo %}<img class="avatar xl" src="/avatar/{{ p.photo }}" alt="{{ u.full_name }}">{% else %}<span class="avatar xl initials">{{ me_initials }}</span>{% endif %}
+      <form method="post" action="/profile/photo" enctype="multipart/form-data" class="photoform" id="photoform">
+        <label class="photobtn" title="{{ _('Изменить фото') }}">📷<input type="file" name="photo" accept="image/png,image/jpeg,image/webp" onchange="this.form.submit()"></label>
+      </form></div>
+    <div class="pinfo">
+      <h1>{{ u.full_name }}</h1>
+      <p class="psub">{% if p.specialty %}{{ p.specialty }}{% else %}{{ _('Студент') }}{% endif %}{% if p.study_year %} · {{ _('{n} курс', n=p.study_year) }}{% endif %}{% if p.group_name %} · {{ p.group_name }}{% endif %}</p>
+      <p class="pmeta">{% if p.faculty %}<span>🏛 {{ _(p.faculty) }}</span>{% endif %}<span>🎓 SDU University</span>{% if p.student_id_no %}<span>🪪 № {{ p.student_id_no }}</span>{% endif %}</p>
+    </div>
+    <div class="pactions"><a class="btn" href="/profile?edit=1">✎ {{ _('Редактировать профиль') }}</a>
+      {% if p.photo %}<form method="post" action="/profile/photo"><input type="hidden" name="remove" value="1"><button class="ghost">{{ _('Удалить фото') }}</button></form>{% endif %}</div>
+  </div>
+  {% if completeness < 100 %}<div class="pcomplete"><div><b>{{ _('Профиль заполнен на {p}%', p=completeness) }}</b> <span class="muted">— {{ _('добавьте фото, «О себе» и учебную информацию, чтобы получить достижение «Профиль заполнен».') }}</span></div><div class="bar"><div style="width:{{ completeness }}%"></div></div></div>{% endif %}
+</section>
+
+<div class="pgrid">
+<div class="pmain">
+  <div class="card"><h2>{{ _('О себе') }}</h2>{% if p.bio %}<p class="bio">{{ p.bio }}</p>{% else %}<p class="muted">{{ _('Расскажите о себе: чем увлекаетесь, что хотите изучить, над какими проектами работаете.') }} <a href="/profile?edit=1">{{ _('Добавить') }}</a></p>{% endif %}</div>
+
+  <div class="card"><h2>{{ _('Статистика обучения') }}</h2>
+  <div class="statgrid">
+    <div class="stat"><b>{{ stats.quizzes }}</b><span>{{ _('квизов пройдено') }}</span></div>
+    <div class="stat"><b>{{ stats.avg ~ '%' if stats.avg is not none else '—' }}</b><span>{{ _('средний результат') }}</span></div>
+    <div class="stat"><b>{{ stats.done }}</b><span>{{ _('материалов завершено') }}</span></div>
+    <div class="stat"><b>{{ stats.mastered }}</b><span>{{ _('тем освоено') }}</span></div>
+  </div></div>
+
+  <div class="card"><h2>{{ _('Достижения') }} <span class="muted small">{{ badges|selectattr('earned')|list|length }} / {{ badges|length }}</span></h2>
+  <div class="badges">{% for b in badges %}<div class="achv {{ 'on' if b.earned else 'off' }}" title="{{ _(b.how) }}"><span class="achv-ico">{{ b.icon }}</span><b>{{ _(b.title) }}</b><small>{{ _('Получено') if b.earned else _(b.how) }}</small></div>{% endfor %}</div></div>
+
+  <div class="card"><h2>{{ _('Уровень по сложным темам') }}</h2>
+  {% for w in weak %}<div class="lvrow"><span class="lvname">{{ w.name }}</span><div class="bar"><div style="width:{{ w.percent or 0 }}%" class="{{ 'low' if w.percent is not none and w.percent < 50 else 'mid' if w.percent is not none and w.percent < 80 else 'high' }}"></div></div><span class="lvval">{{ w.percent ~ '%' if w.percent is not none else _('нет квиза') }}</span></div>
+  {% else %}<p class="muted">—</p>{% endfor %}</div>
+</div>
+
+<aside class="pside">
+  <div class="card"><h2>{{ _('Контакты') }}</h2><ul class="contacts">
+    <li><span>✉️</span><a href="mailto:{{ u.email }}">{{ u.email }}</a></li>
+    {% if p.phone %}<li><span>📞</span>{{ p.phone }}</li>{% endif %}
+    {% if p.telegram %}<li><span>✈️</span><a href="https://t.me/{{ p.telegram }}" target="_blank" rel="noopener">@{{ p.telegram }}</a></li>{% endif %}
+    {% if p.github %}<li><span>💻</span><a href="https://github.com/{{ p.github }}" target="_blank" rel="noopener">github.com/{{ p.github }}</a></li>{% endif %}
+    {% if p.linkedin %}<li><span>💼</span><a href="https://www.linkedin.com/in/{{ p.linkedin }}" target="_blank" rel="noopener">linkedin.com/in/{{ p.linkedin }}</a></li>{% endif %}
+  </ul>{% if not (p.telegram or p.github or p.linkedin) %}<p class="muted small">{{ _('Добавьте Telegram, GitHub или LinkedIn в редактировании профиля.') }}</p>{% endif %}</div>
+  <div class="card"><h2>{{ _('Цели обучения') }}</h2><p>{{ p.learning_goals or '—' }}</p></div>
+  <div class="card"><h2>{{ _('Текущие курсы') }}</h2>{% for c in courses %}<div class="course"><span class="tag">{{ c.code }}</span> {{ c.title }}</div>{% else %}<p class="muted">—</p>{% endfor %}</div>
+</aside>
+</div>{% endblock %}
