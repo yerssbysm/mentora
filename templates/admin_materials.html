@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Управление контентом') }}</h1>
+<p class="muted">{{ _('Только одобренные материалы попадают в рекомендации и учебные планы студентов. Изменение статуса действует сразу.') }}</p>
+<div class="grid stats">
+<div class="card"><div class="score">{{ counts.pending }}</div>{{ _('на проверке') }}</div>
+<div class="card"><div class="score">{{ counts.approved }}</div>{{ _('одобрено') }}</div>
+<div class="card"><div class="score">{{ counts.removed }}</div>{{ _('удалено') }}</div>
+<div class="card"><div class="score">{{ queue|length }}</div>{{ _('материалов с жалобами') }}</div></div>
+
+<div class="card"><b>{{ _('Очередь жалоб студентов') }}</b>
+{% for m in queue %}<div class="qitem"><div class="qhead"><div><b>{{ m.title }}</b> <span class="tag">{{ m.difficulty }}</span> <span class="tag st-{{ m.status }}">{{ _(status_names[m.status]) }}</span><br><span class="muted">{{ m.code }} / {{ m.topic }} · {{ _('жалоб') }}: {{ m.n }}</span></div>
+<div class="acts"><form method="post" action="/admin/materials/{{ m.id }}/remove"><button class="danger">{{ _('Удалить материал') }}</button></form>
+<form method="post" action="/admin/flags/{{ m.id }}/dismiss"><button class="ghost">{{ _('Материал в порядке') }}</button></form></div></div>
+{% for f in m.flags %}<div class="rev bad">⚑ <b>{{ _(f.reason_label) }}</b>{% if f.comment %} — {{ f.comment }}{% endif %} <span class="muted">· {{ f.student }}, {{ f.created_at[:16].replace('T',' ') }}</span></div>{% endfor %}</div>
+{% else %}<p class="muted">{{ _('Открытых жалоб нет.') }}</p>{% endfor %}</div>
+
+<div class="card"><b>{{ _('Все материалы') }}</b>
+<div class="filters"><a class="{{ 'on' if show=='all' }}" href="?status=all">{{ _('Все') }} ({{ total }})</a>{% for k, v in status_names.items() %}<a class="{{ 'on' if show==k }}" href="?status={{ k }}">{{ _(v) }} ({{ counts[k] }})</a>{% endfor %}</div>
+<table><tr><th>{{ _('Материал') }}</th><th>{{ _('Курс / тема') }}</th><th>{{ _('Автор') }}</th><th>{{ _('Статус') }}</th><th>{{ _('Действия') }}</th></tr>
+{% for m in mats %}<tr><td>{% if m.file_path %}<a href="/files/{{ m.file_path }}">{{ m.title }}</a>{% else %}{{ m.title }}{% endif %} <span class="tag">{{ m.difficulty }}</span>{% if m.avg_rating %} <span class="stars-static">★ {{ m.avg_rating }}</span>{% endif %}{% if m.n_flags %} <span class="tag bad-tag">⚑ {{ m.n_flags }}</span>{% endif %}</td>
+<td>{{ m.code }} / {{ m.topic }}</td><td>{{ m.author or '—' }}</td>
+<td><span class="tag st-{{ m.status }}">{{ _(status_names[m.status]) }}</span>{% if m.reviewer %}<br><span class="muted">{{ m.reviewer }}, {{ m.reviewed_at[:10] }}</span>{% endif %}</td>
+<td class="acts">{% if m.status != 'approved' %}<form method="post" action="/admin/materials/{{ m.id }}/approve"><button class="ok">{{ _('Одобрить') }}</button></form>{% endif %}
+{% if m.status != 'removed' %}<form method="post" action="/admin/materials/{{ m.id }}/remove"><button class="danger">{{ _('Удалить') }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">{{ _('Нет материалов с этим статусом.') }}</td></tr>{% endfor %}</table></div>{% endblock %}

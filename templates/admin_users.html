@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Пользователи') }}</h1>
+<p class="muted">{{ _('Смена роли и деактивация действуют сразу — со следующего действия пользователя в системе. Собственный аккаунт изменить нельзя.') }}</p>
+<div class="grid stats">
+<div class="card"><div class="score">{{ counts.total }}</div>{{ _('всего аккаунтов') }}</div>
+<div class="card"><div class="score">{{ counts.students }}</div>{{ _('студентов') }}</div>
+<div class="card"><div class="score">{{ counts.instructors }}</div>{{ _('преподавателей') }}</div>
+<div class="card"><div class="score">{{ counts.inactive or 0 }}</div>{{ _('деактивировано') }}</div></div>
+<div class="card"><form method="get" class="searchrow"><input name="q" value="{{ search }}" placeholder="{{ _('Поиск по имени или email') }}">
+<select name="role"><option value="">{{ _('Все роли') }}</option>{% for k, v in roles.items() %}<option value="{{ k }}" {{ 'selected' if role==k }}>{{ _(v) }}</option>{% endfor %}</select><button>{{ _('Найти') }}</button></form>
+<table><tr><th>{{ _('Пользователь') }}</th><th>{{ _('Роль') }}</th><th>{{ _('Статус') }}</th><th>{{ _('Действия') }}</th></tr>
+{% for u in users %}<tr class="{{ 'inactive' if not u.is_active }}"><td><b>{{ u.full_name }}</b>{% if u.id == me %} <span class="tag">{{ _('это вы') }}</span>{% endif %}<br><span class="muted">{{ u.email }}</span></td>
+<td>{% if u.id == me %}<span class="tag st-approved">{{ _(roles[u.role]) }}</span>{% else %}<form method="post" action="/admin/users/{{ u.id }}/role" class="inline"><select name="role">{% for k, v in roles.items() %}<option value="{{ k }}" {{ 'selected' if u.role==k }}>{{ _(v) }}</option>{% endfor %}</select><button class="ghost">{{ _('Сохранить') }}</button></form>{% endif %}</td>
+<td>{% if u.is_active %}<span class="tag ok-tag">{{ _('Активен') }}</span>{% else %}<span class="tag bad-tag">{{ _('Деактивирован') }}</span>{% endif %}</td>
+<td>{% if u.id == me %}<span class="muted">—</span>{% else %}<div class="acts">{% if u.is_active %}<form method="post" action="/admin/users/{{ u.id }}/active"><input type="hidden" name="active" value="0"><button class="danger">{{ _('Деактивировать') }}</button></form>
+{% else %}<form method="post" action="/admin/users/{{ u.id }}/active"><input type="hidden" name="active" value="1"><button class="ok">{{ _('Активировать') }}</button></form>{% endif %}
+<form method="post" action="/admin/users/{{ u.id }}/password" onsubmit="return confirm({{ _('Сбросить пароль и выдать временный?')|tojson }})"><button class="ghost">{{ _('Сбросить пароль') }}</button></form></div>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">{{ _('Никого не найдено.') }}</td></tr>{% endfor %}</table></div>{% endblock %}
