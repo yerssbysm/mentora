@@ -1,0 +1,47 @@
+Demo students added: 2. Log in as student.demo@sdu.edu.kz / student123
+Sprint 5 demo rows added: 3. Admin: admin@sdu.edu.kz / admin123
+Sprint 6 demo conversations added: 0
+test_bad_contact_handle_is_refused (test_unit.US01_StudentProfile.test_bad_contact_handle_is_refused) ... ok
+test_email_is_normalised (test_unit.US01_StudentProfile.test_email_is_normalised) ... ok
+test_profile_without_goals_is_rejected (test_unit.US01_StudentProfile.test_profile_without_goals_is_rejected) ... ok
+test_course_progress_counts_completed_materials (test_unit.US02_ProgressDashboard.test_course_progress_counts_completed_materials) ... ok
+test_empty_course_has_zero_percent_not_error (test_unit.US02_ProgressDashboard.test_empty_course_has_zero_percent_not_error) ... ok
+test_cyrillic_name_does_not_crash (test_unit.US03_TagMaterials.test_cyrillic_name_does_not_crash) ... ok
+test_stored_names_are_unique_and_keep_extension (test_unit.US03_TagMaterials.test_stored_names_are_unique_and_keep_extension) ... ok
+test_upload_requires_difficulty (test_unit.US03_TagMaterials.test_upload_requires_difficulty) ... ok
+test_completed_material_is_not_recommended (test_unit.US04_Recommendations.test_completed_material_is_not_recommended) ... ok
+test_selected_topic_returns_only_that_topic (test_unit.US04_Recommendations.test_selected_topic_returns_only_that_topic) ... ok
+test_quiz_with_less_than_three_questions_is_not_saved (test_unit.US05_CreateQuiz.test_quiz_with_less_than_three_questions_is_not_saved) ... ok
+test_valid_quiz_is_saved_with_all_questions (test_unit.US05_CreateQuiz.test_valid_quiz_is_saved_with_all_questions) ... ok
+test_same_attempt_cannot_be_sent_twice (test_unit.US06_TakeQuiz.test_same_attempt_cannot_be_sent_twice) ... ok
+test_score_and_percent_are_computed (test_unit.US06_TakeQuiz.test_score_and_percent_are_computed) ... ok
+test_level_boundaries (test_unit.US07_AdaptiveDifficulty.test_level_boundaries) ... ok
+test_topic_level_uses_latest_attempt (test_unit.US07_AdaptiveDifficulty.test_topic_level_uses_latest_attempt) ... ok
+test_analytics_shows_no_student_names (test_unit.US08_InstructorAnalytics.test_analytics_shows_no_student_names) ... ok
+test_notify_reaches_students_with_the_topic (test_unit.US09_Notifications.test_notify_reaches_students_with_the_topic) ... ok
+test_disabled_type_is_not_sent (test_unit.US10_NotificationPreferences.test_disabled_type_is_not_sent) ... ok
+test_budget_is_clamped (test_unit.US11_WeeklyStudyPlan.test_budget_is_clamped) ... ok
+test_mastered_topic_is_not_planned (test_unit.US11_WeeklyStudyPlan.test_mastered_topic_is_not_planned) ... ok
+test_plan_respects_budget_weekdays_and_quiz_order (test_unit.US11_WeeklyStudyPlan.test_plan_respects_budget_weekdays_and_quiz_order) ... ok
+test_move_outside_week_is_rejected_and_other_student_cannot_change (test_unit.US12_AdjustPlan.test_move_outside_week_is_rejected_and_other_student_cannot_change) ... ok
+test_rating_is_updated_not_duplicated (test_unit.US13_RateMaterials.test_rating_is_updated_not_duplicated) ... ok
+test_stars_outside_1_to_5_are_rejected (test_unit.US13_RateMaterials.test_stars_outside_1_to_5_are_rejected) ... ok
+test_pending_material_is_hidden_until_approved (test_unit.US14_ContentModeration.test_pending_material_is_hidden_until_approved) ... ok
+test_admin_cannot_deactivate_self_or_remove_last_admin (test_unit.US15_UserAccounts.test_admin_cannot_deactivate_self_or_remove_last_admin) ... ok
+test_deactivated_user_cannot_log_in (test_unit.US15_UserAccounts.test_deactivated_user_cannot_log_in) ... ok
+test_other_reason_needs_comment_and_only_one_open_flag (test_unit.US16_FlagMaterial.test_other_reason_needs_comment_and_only_one_open_flag) ... ok
+test_off_topic_question_gets_scope_answer (test_unit.US17_AIChatbot.test_off_topic_question_gets_scope_answer) ... ok
+test_question_about_other_student_is_refused (test_unit.US17_AIChatbot.test_question_about_other_student_is_refused) ... ok
+test_too_long_question_is_not_saved (test_unit.US17_AIChatbot.test_too_long_question_is_not_saved) ... ok
+test_context_lists_weakest_topic_first_and_hides_other_users (test_unit.US18_WeakTopicContext.test_context_lists_weakest_topic_first_and_hides_other_users) ... ok
+test_turn_is_saved_and_other_student_cannot_open_it (test_unit.US19_ChatHistory.test_turn_is_saved_and_other_student_cannot_open_it) ... ok
+test_bug_log_has_no_open_critical_or_major_bug (test_unit.US20_EndToEndAndBugFixing.test_bug_log_has_no_open_critical_or_major_bug) ... ok
+test_lesson_renderer_escapes_html (test_unit.US20_EndToEndAndBugFixing.test_lesson_renderer_escapes_html) ... ok
+test_code_fingerprint_is_stable (test_unit.US21_Deployment.test_code_fingerprint_is_stable) ... ok
+test_healthz_reports_ok (test_unit.US21_Deployment.test_healthz_reports_ok) ... ok
+test_every_page_template_extends_base_and_base_has_viewport (test_unit.US22_UIAndMobile.test_every_page_template_extends_base_and_base_has_viewport) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 2.423s
+
+OK

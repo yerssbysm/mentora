@@ -1,0 +1,79 @@
+PASS US20 New student: registration, login and profile work in sequence (login goes to the profile form first)
+PASS US20 New student: quiz score is the same on the result page, the dashboard and the recommendations
+PASS US20 New student: the study plan puts the weak quiz topic (Recursion) first
+PASS US20 New student: the assistant names Recursion and the same quiz score without being told
+PASS US20 Full student run-through has no error page and takes less than 5 seconds
+PASS US20 Instructor upload waits for the admin, then reaches the student (notification + recommendations + file)
+PASS US20 The student's rating is visible to the instructor
+PASS US20 A new quiz notifies the student and is listed on the student's quiz page
+PASS US20 Instructor analytics counts the new student's attempt and shows no student names
+PASS US20 Admin deactivation ends the open session and blocks login; activation restores it
+PASS US1 QA Missing required field: no learning goals -> validation error, profile not saved, form keeps the choices
+PASS US1 Required fields: at least one course and one difficult topic
+PASS US1 QA Create profile successfully: saved once with a confirmation message
+PASS US2 QA No progress data yet: the dashboard shows an empty-state message, not an error
+PASS US2 QA View progress dashboard: completed materials and remaining topics per course, correct %
+PASS US20 B17 (regression from Sprint 5) The dashboard counts a completed material and shows its status
+PASS US4 QA Get recommendations for a topic: the student selects Trees and sees only Trees materials
+PASS US4 QA No materials available for topic: a 'no materials found yet' message instead of a blank list
+PASS US4/US7 Default recommendations (no topic selected) still follow the profile's difficult topics
+PASS US20 B1 Two uploads called notes.pdf keep two different files
+PASS US20 B2 Cyrillic file names upload without a crash and keep the extension
+PASS US20 B3 (Critical) Login works in any letter case and the same e-mail cannot register twice
+PASS US20 B4 A blank name is refused and an empty form is not a crash
+PASS US20 B5 A student cannot download the file of a pending material; the instructor can
+PASS US20 B6 Progress is not stored for hidden or unknown materials
+PASS US20 B7 A wrong address shows a translated 404 page with the menu
+PASS US20 B10/B11 Profile is saved all-or-nothing on a DB failure, and unknown course/topic ids are ignored
+PASS US20 B12 A too large upload is refused with a message, nothing is saved
+PASS US20 Bug log: every bug has a severity and an owner, no Critical/Major bug is left unverified
+PASS US20/US22 Regression: Sprint 4 tests still pass after the fixes and the UI polish (28 of 28 checks pass)
+PASS US20/US22 Regression: Sprint 5 tests still pass after the fixes and the UI polish (26 of 26 checks pass)
+PASS US20/US22 Regression: Sprint 6 tests still pass after the fixes and the UI polish (23 of 23 checks pass)
+PASS US21 First start on an empty data disk: tables and demo data are created, the login page opens and a test account signs in
+PASS US21 /healthz answers 200 with version and the code fingerprint of this folder
+PASS US21 verify_deploy.py confirms the running server = the tested code (4 of 4)
+PASS US21 After a server restart the uploaded material, its file and the quiz results are all still there
+PASS US21 Deployed pages answer fast (health check and dashboard well under 5 seconds)
+PASS US21 Lost database: /healthz returns 503, the page shows a database warning and the server log names the problem
+PASS US21 Secret key comes from the environment; deployment files (Procfile, render.yaml, Dockerfile, WSGI, DEPLOY.md) exist
+PASS US22 Every page uses the shared layout (extends base.html) and the viewport tag
+PASS US22 Responsive breakpoints exist for the menu, dashboard, recommendations (tables) and the assistant
+PASS US22 The polished menu still has every student link, the unread badge place and the language switch
+PASS US22 Every main page fits a laptop, a phone (390 px) and a small phone (320 px) without cut-off content (63 of 63 page views fit)
+PASS Profile 2.0 A filled profile opens as a profile page (cover, avatar, stats, achievements); the form is behind Edit
+PASS Profile 2.0 About me, faculty, year, group and contacts are saved; links are stored as clean handles and shown
+PASS Profile 2.0 Bad contacts and a too long About me are refused, nothing changes, the form keeps the input
+PASS Profile 2.0 A PNG photo is saved under a random name, served to logged-in users and shown on the profile and in the sidebar
+PASS Profile 2.0 A file that is not an image (even named .png) and a photo over 5 MB are refused; the old photo stays
+PASS Profile 2.0 Achievements follow real data: 'Profile complete' after photo + about me + faculty, 'First quiz' after a quiz
+PASS Profile 2.0 Removing the photo deletes the file and shows initials again
+PASS Profile 2.0 The profile page is translated (EN) and the sidebar groups the menu
+PASS Demo database keeps only the three demo accounts (student, teacher, admin)
+PASS Catalog: 10 courses, each with 3 topics, lessons with text in every topic and a quiz per topic (4+ questions)
+PASS Every lesson links to a free official course over HTTPS (CS50, MIT OCW, MDN, Khan Academy, OSTEP ...)
+PASS Catalog page lists all 10 courses with lessons, quizzes and hours
+PASS Enrol: the course is added to the profile and the page offers 'Start learning' with the first lesson
+PASS Lesson page: lesson text rendered (headings, table, code), link to the free course, step 1 of 9 and a Next button
+PASS Completing a lesson moves the course progress and 'Continue' points to the next step
+PASS After the last lesson of a topic, Next leads to that topic's quiz
+PASS A course quiz counts in the course progress and shows the score in the syllabus
+PASS Leaving a course removes it from the profile but keeps lesson and quiz progress
+PASS Lesson renderer escapes HTML (no script injection) and keeps the allowed marks
+PASS Login page shows no demo accounts or passwords, has 'Forgot password?' and a sign-up link
+PASS Forgot password flow: the admin issues a temporary password, it works and the old one does not
+PASS Assistant without an API key: offline mode is active, 'Online' says it is not available (no technical details for students)
+PASS Online mode uses Groq by default (the page just says 'Online', no provider or model name); request goes to Groq with the key and model openai/gpt-oss-120b
+PASS The system prompt carries the strict rules (scope, privacy, quiz integrity, injection) and the student's own context in English
+PASS The online answer is shown and saved in the conversation history
+PASS Only the last 10 messages of the conversation are sent with a new question
+PASS A question about another student is refused locally and never sent to Groq
+PASS Switching to offline: answers come from the built-in assistant, nothing is sent online
+PASS Groq limit or network error (HTTP 429): warning, the question stays in the box, nothing is saved
+PASS Offline assistant recognises all 30 topics by synonyms and does not see a topic in ordinary words (schedule, select, listen, predict)
+PASS Offline answers follow enrolment: a topic of a course the student is not in -> which course to join; a topic of an enrolled course -> its lessons
+PASS The .env file is read at start (quotes and comments handled); variables already set are not overwritten
+PASS A signed-in user who opens /login, /register or /forgot goes to their own home page (no login form under the menu)
+PASS A new visitor sees the platform in English (sign-in and after login); a chosen language is kept, also after logout
+
+77 of 77 checks pass
