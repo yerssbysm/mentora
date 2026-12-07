@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block body %}<h1>{{ _('Мой план на неделю') }}</h1>
+<p class="muted">{{ _('Неделя {a} – {b}.', a=week[0].strftime('%d.%m'), b=week[1].strftime('%d.%m.%Y')) }} {{ _('План строится из ваших целей, прогресса и результатов квизов: самые слабые темы стоят первыми. Освоенные темы (последний квиз ≥ 80%) в план не попадают.') }}</p>
+{% if not has_quiz %}
+<div class="card"><b>{{ _('Сначала пройдите квиз') }}</b><p>{{ _('Чтобы составить план, системе нужно знать ваши слабые темы. Пройдите хотя бы один квиз — после этого план можно будет сгенерировать.') }}</p>
+<a class="btn" href="/quizzes">{{ _('Перейти к квизам') }}</a></div>
+{% else %}
+{% if stale %}<div class="flash">{{ _('После составления плана появились новые результаты квизов. Обновите план, чтобы он учитывал их.') }}</div>{% endif %}
+<form method="post" action="/plan/generate" style="margin-bottom:16px"><button>{{ _('Обновить план') if plan else _('Составить план на неделю') }}</button>
+{% if plan %}<span class="muted">&nbsp; {{ _('Обновление заменит ручные изменения.') }}</span>{% endif %}<br><span class="muted">{{ _('Лимит недели: {b} мин (активных курсов: {n} × 120 мин, не меньше 2 и не больше 8 часов)', b=budget[0], n=budget[1]) }}</span></form>
+{% if plan %}
+<div class="grid"><div class="card"><b>{{ _('Задач в плане') }}</b><div class="score">{{ n_tasks }}</div></div>
+<div class="card"><b>{{ _('Время') }}</b><div class="score">{{ total }}<span style="font-size:18px"> / {{ plan.budget_min }} {{ _('мин') }}</span></div></div>
+<div class="card"><b>{{ _('Выполнено') }}</b><div class="score">{{ (100*done_min/total)|round|int if total else 0 }}%</div><div class="bar"><div style="width:{{ (100*done_min/total)|round|int if total else 0 }}%"></div></div></div></div>
+<p class="muted">{{ _('Перетащите задачу на другой день или выберите день в списке под задачей. Пропущенные задачи уходят из списка дня — их можно вернуть ниже.') }}</p>
+<div class="week">{% for d in days %}{% set weekend = loop.index > 5 %}{% set di = loop.index0 %}<div class="day {{ 'today' if d.date == today }} {{ 'free' if weekend }}" data-day="{{ di }}"><div class="dayhead"><b>{{ _(d.name) }}</b> <span class="muted">{{ d.date.strftime('%d.%m') }}</span></div>
+{% for t in d.tasks %}<div class="task {{ t.kind }} {{ 'done' if t.done }}" draggable="true" data-id="{{ t.id }}"><a href="{{ t.link }}"><span class="muted">{{ t.topic }} · {{ t.minutes }} {{ _('мин') }}</span><br>{{ '✓ ' if t.done }}{{ t.title }}</a>
+<div class="tctl"><form method="post" action="/plan/task/{{ t.id }}/move"><select name="day" onchange="this.form.submit()" title="{{ _('Перенести на другой день') }}">{% for n in day_names %}<option value="{{ loop.index0 }}" {{ 'selected' if loop.index0 == di }}>{{ _(n) }}</option>{% endfor %}</select></form>
+<form method="post" action="/plan/task/{{ t.id }}/skip"><button class="skip" title="{{ _('Пропустить задачу') }}">{{ _('Пропустить') }}</button></form></div></div>
+{% else %}<p class="muted" style="font-size:13px">{{ _('Свободно (резерв)') if weekend else '—' }}</p>{% endfor %}</div>{% endfor %}</div>
+<form id="moveform" method="post"><input type="hidden" name="day"></form>
+<script>
+document.querySelectorAll('.task[draggable]').forEach(t => t.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', t.dataset.id); t.classList.add('dragging'); }));
+document.querySelectorAll('.day').forEach(d => {
+  d.addEventListener('dragover', e => { e.preventDefault(); d.classList.add('over'); });
+  d.addEventListener('dragleave', () => d.classList.remove('over'));
+  d.addEventListener('drop', e => { e.preventDefault(); const id = e.dataTransfer.getData('text/plain'); if (!id) return;
+    const f = document.getElementById('moveform'); f.action = '/plan/task/' + id + '/move'; f.day.value = d.dataset.day; f.submit(); });
+});
+</script>
+{% if skipped %}<div class="card"><b>{{ _('Пропущенные задачи') }} ({{ skipped|length }})</b><table>{% for t in skipped %}<tr><td class="muted">{{ _(day_names[t.day]) }}</td><td>{{ t.topic }}</td><td>{{ t.title }}</td><td>{{ t.minutes }} {{ _('мин') }}</td>
+<td><form method="post" action="/plan/task/{{ t.id }}/restore"><button>{{ _('Вернуть') }}</button></form></td></tr>{% endfor %}</table></div>{% endif %}
+<div class="card"><b>{{ _('Почему такой порядок') }}</b><table><tr><th>#</th><th>{{ _('Тема') }}</th><th>{{ _('Последний квиз') }}</th><th>{{ _('Приоритет') }}</th><th>{{ _('Причина') }}</th></tr>
+{% for t in topics %}<tr><td>{{ loop.index }}</td><td>{{ t.code }} / {{ t.name }}</td><td>{{ t.percent ~ '%' if t.percent is not none else '—' }}</td><td><b>{{ t.score }}</b></td><td class="muted">{{ t.why }}</td></tr>{% endfor %}</table>
+<p class="muted">{{ _('Приоритет = (100 − результат квиза) + 15 за сложную тему из профиля + 10 за активный курс + 10 если тема есть в целях.') }} {{ _('Составлено {d} за {ms} мс.', d=plan.created_at[:16].replace('T',' '), ms=plan.gen_ms) }}</p></div>
+{% else %}<div class="card">{{ _('Плана на эту неделю ещё нет. Нажмите «Составить план на неделю».') }}</div>{% endif %}
+{% endif %}{% endblock %}

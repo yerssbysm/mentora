@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block body %}
+{% if course %}<p class="crumbs"><a href="/courses">{{ _('Каталог курсов') }}</a> › <a href="/course/{{ course.id }}">{{ course.code }} {{ course.title }}</a> › {{ m.topic }}</p>{% endif %}
+<div class="lessonhead"><div><h1>{{ m.title }}</h1>
+<p class="muted"><span class="tag">{{ m.difficulty }}</span> {{ _('Тема') }}: {{ m.topic }}{% if m.minutes %} · ⏱ {{ m.minutes }} {{ _('мин') }}{% endif %}{% if pos %} · {{ _('шаг {a} из {b}', a=pos[0], b=pos[1]) }}{% endif %}
+{% if n %} · <span class="stars-static">{{ '★' * (avg|round|int) }}{{ '☆' * (5 - avg|round|int) }}</span> <b>{{ '%.1f'|format(avg) }}</b> <span class="muted">({{ _('{n} оцен.', n=n) }})</span>{% else %} · <span class="muted">{{ _('Ещё нет оценок') }}</span>{% endif %}</p></div>
+{% if status == 'completed' %}<span class="tag ok-tag big">✓ {{ _('Завершён') }}</span>{% endif %}</div>
+{% if m.content %}<article class="card lesson">{{ m.content|lesson }}</article>{% endif %}
+{% if m.url %}<div class="card resource"><span class="resico">🎓</span><div><b>{{ _('Бесплатный курс по этой теме') }}</b><p class="muted">{{ _('Видео-лекции и задания от') }} {{ m.source }}</p></div><a class="btn ghost" href="{{ m.url }}" target="_blank" rel="noopener">{{ _('Открыть') }} ↗</a></div>{% endif %}
+<div class="card lessonnav">
+{% if m.file_path %}<a class="btn ghost" href="/files/{{ m.file_path }}">{{ _('Открыть файл') }}</a>{% endif %}
+{% if status != 'completed' %}<a class="btn" href="/status/{{ m.id }}/completed">✓ {{ _('Отметить завершённым') }}</a>{% endif %}
+<span class="spacer"></span>
+{% if prev_item %}<a class="btn ghost" href="{{ '/material/' ~ prev_item[1] if prev_item[0] == 'lesson' else '/quiz/' ~ prev_item[1] }}">← {{ _('Назад') }}</a>{% endif %}
+{% if next_item %}<a class="btn" href="{{ '/material/' ~ next_item[1] if next_item[0] == 'lesson' else '/quiz/' ~ next_item[1] }}">{{ _('Далее') }}: {{ next_item[2]|truncate(32) }} →</a>
+{% elif course %}<a class="btn ghost" href="/course/{{ course.id }}">{{ _('К программе курса') }}</a>{% else %}<a class="btn ghost" href="/recommendations">{{ _('К рекомендациям') }}</a>{% endif %}
+</div>
+<div class="card"><b>{{ _('Ваша оценка (можно изменить)') if mine else _('Оцените материал') }}</b>
+<p class="muted">{{ _('Оценка помогает рекомендациям: материалы с более высокой оценкой показываются выше. Одна оценка на материал — повторная отправка обновит её.') }}</p>
+<form method="post"><div class="stars">{% for i in range(5, 0, -1) %}<input type="radio" id="s{{ i }}" name="stars" value="{{ i }}" {{ 'checked' if form.stars == i }}><label for="s{{ i }}" title="{{ i }}">★</label>{% endfor %}</div>
+<label>{{ _('Короткий отзыв (необязательно, до {n} символов)', n=comment_max) }}</label><textarea name="comment" rows="3" maxlength="{{ comment_max }}" placeholder="{{ _('Что было полезно, чего не хватило?') }}">{{ form.comment }}</textarea>
+<button>{{ _('Обновить оценку') if mine else _('Отправить оценку') }}</button>{% if mine %} <span class="muted">{{ _('Последнее изменение') }}: {{ mine.updated_at[:16].replace('T',' ') }}</span>{% endif %}</form></div>
+<div class="card flagcard"><b>{{ _('Сообщить о проблеме с материалом') }}</b>
+{% if my_flag %}<p>⚑ {{ _('Вы отметили этот материал как «{r}»', r=_(reasons[my_flag.reason])) }} {{ my_flag.created_at[:16].replace('T',' ') }}{% if my_flag.comment %}: <i>{{ my_flag.comment }}</i>{% endif %}.</p>
+<p class="muted">{{ _('Жалоба на рассмотрении у администратора. Повторно отметить материал нельзя, пока она открыта.') }}</p>
+{% else %}<p class="muted">{{ _('Материал устарел или в нём ошибка? Администратор проверит его и при необходимости уберёт из рекомендаций.') }}</p>
+<form method="post" action="/material/{{ m.id }}/flag"><label>{{ _('Причина') }}</label><select name="reason" required><option value="">— {{ _('выберите') }} —</option>{% for k, v in reasons.items() %}<option value="{{ k }}">{{ _(v) }}</option>{% endfor %}</select>
+<label>{{ _('Что не так? (до {n} символов, обязательно для «Другое»)', n=flag_max) }}</label><textarea name="comment" rows="2" maxlength="{{ flag_max }}" placeholder="{{ _('Например: примеры кода на старой версии языка') }}"></textarea>
+<button class="flagbtn">{{ _('Сообщить: устарел / ошибка') }}</button></form>{% endif %}</div>
+{% if reviews %}<div class="card"><b>{{ _('Отзывы студентов') }}</b>{% for r in reviews %}<div class="rev"><span class="stars-static">{{ '★' * r.stars }}{{ '☆' * (5 - r.stars) }}</span> {{ r.comment }}</div>{% endfor %}</div>{% endif %}
+{% endblock %}
