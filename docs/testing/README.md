@@ -1,6 +1,19 @@
 # Testing (Section 7 of the documentation)
 
-Test runs of 7 December 2026:
+## Usability testing with real users (5 December 2026)
+
+[`Mentora_usability_testing_results.xlsx`](Mentora_usability_testing_results.xlsx): moderated test of all 22 user tasks with 5 students who did not take part in development (laptop and their own phones, EN / RU / KZ interface). Names are published with the participants' consent.
+
+| Sheet | What it shows |
+|---|---|
+| Participants | group, device, language, date and SUS score of each participant |
+| Task results | Success / With help / Failed / N/A per task and participant, success rate, average time, notes |
+| Problems | 67 problems (3 Critical, 16 Major, 48 Minor) with category, tags and the decision (fix before release / backlog) |
+| SUS | answers to the 10 SUS statements; scores 72.5, 82.5, 47.5, 70, 67.5, average 68 (target 70) |
+
+Result: 97 of 108 task attempts completed without help (90%, target 80%).
+
+## Automated tests (7 December 2026)
 
 | File | What it shows |
 |---|---|
